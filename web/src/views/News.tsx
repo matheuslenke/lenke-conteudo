@@ -6,6 +6,8 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { EmptyState, Spinner } from "@/components/ui/misc"
 import { Segmented } from "@/components/ui/segmented"
+import { Select } from "@/components/ui/select"
+import { useIsMobile } from "@/lib/hooks"
 import { useNews, useNewsAction, useNewsToIdea, useRefreshNews } from "@/lib/api"
 import { MOTION } from "@/lib/motion"
 import { useApp } from "@/lib/store"
@@ -18,6 +20,7 @@ export function News() {
   const [source, setSource] = useState("")
   const { data, isLoading } = useNews(status)
   const refresh = useRefreshNews()
+  const isMobile = useIsMobile()
   const sources = useMemo(() => [...new Set((data ?? []).map((item) => item.source ?? "—"))].sort(), [data])
   const items = useMemo(() => {
     const needle = text.trim().toLowerCase()
@@ -40,11 +43,13 @@ export function News() {
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Filtrar" className="h-9 min-w-0 flex-1 rounded-[10px] bg-sunken/70 px-3 text-[14px] outline-none placeholder:text-ink-3 focus:bg-surface focus:ring-2 focus:ring-accent sm:max-w-56" />
         <Button variant="secondary" size="sm" onClick={onRefresh} disabled={refresh.isPending}>{refresh.isPending ? <Spinner className="size-3.5" /> : <RefreshCw />} Buscar agora</Button>
       </div>
-      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 scrollbar-none md:mx-0 md:flex-wrap md:px-0">
+      {isMobile ? (
+        <Select ariaLabel="Fonte" value={source || "__todas"} onChange={(v) => setSource(v === "__todas" ? "" : v)} options={[{ value: "__todas", label: "Todas as fontes" }, ...sources.map((name) => ({ value: name, label: name }))]} />
+      ) : <div className="flex flex-wrap gap-1.5">
         {["", ...sources].map((name) => (
           <button key={name || "all"} onClick={() => setSource(name)} className={cn("tactile h-7 shrink-0 rounded-full px-3 text-[12px] font-medium", source === name ? "bg-ink-1 text-surface dark:bg-accent dark:text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle hover:ring-line")}>{name || "Todas as fontes"}</button>
         ))}
-      </div>
+      </div>}
       {isLoading ? <div className="flex flex-col gap-3">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div> : items.length ? (
         <motion.ul className="flex flex-col gap-2.5" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.025 } } }}>
           <AnimatePresence initial={false}>

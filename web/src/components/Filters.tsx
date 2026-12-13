@@ -31,11 +31,11 @@ export function Filters({ archived, onArchived }: { archived?: boolean; onArchiv
         ]}
       />
       {mobile ? (
-        <Select ariaLabel="Pilar" className="h-8 w-auto min-w-28 rounded-[10px] text-[13px] max-md:h-8" value={filters.pillar || "all"} onChange={(value) => setFilters({ pillar: value === "all" ? "" : value })}
+        <Select ariaLabel="Pilar" className="h-8 w-auto min-w-0 flex-1 rounded-[10px] text-[13px] max-md:h-8" value={filters.pillar || "all"} onChange={(value) => setFilters({ pillar: value === "all" ? "" : value })}
           options={[{ value: "all", label: "Pilares" }, ...(pillars ?? []).map((p) => ({ value: p.id, label: p.name, icon: <span className="size-2 rounded-full" style={{ background: p.color }} /> }))]} />
       ) : null}
       {onArchived ? (
-        <button onClick={() => onArchived(!archived)} aria-pressed={archived} className={cn("tactile flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-[13px] font-medium", archived ? "bg-accent-soft text-accent-text" : "text-ink-3 hover:bg-sunken")}>
+        <button onClick={() => onArchived(!archived)} aria-pressed={archived} className={cn("tactile flex h-8 shrink-0 items-center gap-1.5 rounded-[10px] px-2.5 text-[13px] font-medium", archived ? "bg-accent-soft text-accent-text" : "text-ink-3 hover:bg-sunken")}>
           <Archive className="size-3.5" />{mobile ? null : "Arquivados"}
         </button>
       ) : null}

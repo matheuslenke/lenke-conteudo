@@ -30,7 +30,7 @@ export function Strategy() {
         <div className="rounded-lg bg-accent-soft p-3"><div className="font-display text-[26px] leading-none font-bold text-accent-text tabular-nums">{published30}</div><div className="mt-1.5 text-[12px] text-accent-text">publicados em 30 dias</div></div>
         <div className="max-sm:hidden rounded-lg bg-ai-soft p-3 sm:max-lg:hidden"><div className="font-display text-[26px] leading-none font-bold text-ai-text tabular-nums">{overview?.novidades_nao_lidas_7_dias ?? "–"}</div><div className="mt-1.5 text-[12px] text-ai-text">novidades em 7 dias</div></div>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6"><ProfileEditor /><Connector /></div>
         <div className="flex flex-col gap-6"><Pillars /><Sources /><Preferences /></div>
       </div>

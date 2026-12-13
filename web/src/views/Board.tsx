@@ -146,17 +146,17 @@ function Column({ status, ids, byId }: { status: Status; ids: string[]; byId: Ma
   )
 }
 
-/** Celular: uma coluna por vez, escolhida numa faixa de status rolável (como as abas do App Store). */
+/** Celular: uma coluna por vez, escolhida em chips de status que quebram linha (sem rolagem lateral). */
 function MobileBoard({ statuses, columns, byId }: { statuses: Status[]; columns: Columns; byId: Map<string, Post> }) {
   const [status, setStatus] = useState<Status>("ideia")
   const ids = columns[status] ?? []
   return (
     <>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
+      <div className="grid grid-cols-3 gap-1.5">
         {statuses.map((s) => (
-          <button key={s} onClick={() => { haptic(); setStatus(s) }} className={cn("tactile relative flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14px] font-medium", s === status ? "text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle")}>
+          <button key={s} onClick={() => { haptic(); setStatus(s) }} className={cn("tactile relative flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-medium", s === status ? "text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle")}>
             {s === status ? <motion.span layoutId="mobile-status" transition={MOTION.springTab} className="absolute inset-0 rounded-full bg-ink-1 dark:bg-accent" /> : null}
-            <span className="relative flex items-center gap-2">
+            <span className="relative flex items-center gap-1.5">
               <StatusDot color={STATUS_COLOR[s]} />{STATUS_LABEL[s]}
               <span className={cn("font-mono text-[12px] tabular-nums", s === status ? "text-white/70" : "text-ink-3")}>{columns[s]?.length ?? 0}</span>
             </span>

@@ -74,9 +74,9 @@ export function Calendar() {
   }
 
   const header = (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1 max-md:w-full">
       <Button variant="ghost" size="icon" aria-label="Mês anterior" onClick={() => shift(-1)}><ChevronLeft /></Button>
-      <h2 className="min-w-44 text-center font-display text-[17px] font-semibold tabular-nums">{title}</h2>
+      <h2 className="min-w-0 flex-1 truncate text-center md:min-w-44 md:flex-none font-display text-[17px] font-semibold tabular-nums">{title}</h2>
       <Button variant="ghost" size="icon" aria-label="Próximo mês" onClick={() => shift(1)}><ChevronRight /></Button>
       <Button variant="tinted" size="sm" onClick={() => { setDirection(today.slice(0, 7) > month ? 1 : -1); setMonth(today.slice(0, 7)) }}>Hoje</Button>
     </div>
