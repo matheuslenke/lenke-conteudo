@@ -1,0 +1,224 @@
+// Conteúdo Lenke: app web (quadro, calendário, novidades) + API JSON + servidor MCP remoto.
+import { readFile } from "node:fs/promises"
+import http from "node:http"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js"
+
+import { createAuth } from "./auth.mjs"
+import { createFeeds } from "./feeds.mjs"
+import { INSTRUCTIONS, registerTools } from "./mcp/tools.mjs"
+import { FORMATS, PLATFORMS, STATUSES, UserError, createStore } from "./store.mjs"
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url))
+const PORT = Number(process.env.PORT ?? 8080)
+const PUBLIC_URL = required("PUBLIC_URL").replace(/\/$/, "")
+const FEED_INTERVAL_MINUTES = Number(process.env.FEED_INTERVAL_MINUTES ?? 120)
+
+function required(name) {
+  const value = process.env[name]
+  if (!value) throw new Error(`Missing environment variable ${name}`)
+  return value
+}
+
+const store = createStore(required("DATABASE_URL"))
+const feeds = createFeeds(store)
+const auth = createAuth({
+  pool: store.pool,
+  publicUrl: PUBLIC_URL,
+  ownerEmail: (process.env.OWNER_EMAIL ?? "").trim().toLowerCase(),
+  passwordHash: required("OWNER_PASSWORD_HASH"),
+  sessionSecret: required("SESSION_SECRET"),
+})
+
+// ---------- helpers ----------
+
+class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status }
+}
+
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let size = 0
+    req.on("data", (chunk) => {
+      size += chunk.length
+      if (size > limit) { reject(new HttpError(413, "Corpo grande demais")); req.destroy(); return }
+      chunks.push(chunk)
+    })
+    req.on("end", () => resolve(Buffer.concat(chunks)))
+    req.on("error", reject)
+  })
+}
+
+const sendJson = (res, status, body) =>
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(body))
+
+async function readJson(req) {
+  const raw = (await readBody(req, 512 * 1024)).toString("utf8")
+  try { return raw ? JSON.parse(raw) : {} } catch { throw new HttpError(400, "JSON inválido") }
+}
+
+// ---------- MCP ----------
+
+async function handleMcp(req, res) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "authorization, content-type, mcp-protocol-version, mcp-session-id, last-event-id",
+      "Access-Control-Expose-Headers": "WWW-Authenticate, Mcp-Session-Id",
+    }).end()
+    return
+  }
+  if (!await auth.authenticateBearer(req)) {
+    res.writeHead(401, {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Expose-Headers": "WWW-Authenticate",
+      "WWW-Authenticate": `Bearer realm="conteudo-lenke", error="invalid_token", resource_metadata="${auth.resourceMetadataUrl}"`,
+    }).end(JSON.stringify({ error: "invalid_token", error_description: "Missing, invalid or expired token" }))
+    return
+  }
+  // Sem estado: GET (stream do servidor) e DELETE (encerrar sessão) não se aplicam.
+  if (req.method !== "POST") {
+    res.writeHead(405, { Allow: "POST", "Content-Type": "application/json" }).end(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed." }, id: null }))
+    return
+  }
+  let body
+  try {
+    body = JSON.parse((await readBody(req, 1024 * 1024)).toString("utf8"))
+  } catch {
+    res.writeHead(400, { "Content-Type": "application/json" }).end(JSON.stringify({ jsonrpc: "2.0", error: { code: -32700, message: "Parse error" }, id: null }))
+    return
+  }
+  const server = new McpServer({ name: "conteudo-lenke", title: "Conteúdo Lenke", version: "1.0.0" }, { instructions: INSTRUCTIONS })
+  registerTools(server, { store, feeds })
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
+  res.on("close", () => { transport.close(); server.close() })
+  await server.connect(transport)
+  await transport.handleRequest(req, res, body)
+}
+
+// ---------- API JSON do app web ----------
+
+async function handleApi(req, res, url) {
+  // Mutations exigem o header do app: um formulário de outro site não consegue mandá-lo.
+  if (req.method !== "GET" && req.headers["x-app"] !== "1") throw new HttpError(403, "Requisição sem o header do app")
+  const parts = url.pathname.split("/").filter(Boolean).slice(1) // sem "api"
+  const [resource, id, action] = parts
+  const q = url.searchParams
+  const literal = `${req.method} ${parts.join("/")}`
+  const route = literal === "POST news/refresh" ? literal : `${req.method} ${resource}${id ? "/:id" : ""}${action ? `/${action}` : ""}`
+
+  switch (route) {
+    case "GET bootstrap":
+      return { statuses: STATUSES, platforms: PLATFORMS, formats: FORMATS, pillars: await store.listPillars() }
+    case "GET overview": return store.overview()
+    case "GET posts": return store.listPosts({ includeArchived: q.get("arquivados") === "1", text: q.get("texto") || undefined, limit: 500 })
+    case "POST posts": return store.createPost(await readJson(req))
+    case "GET posts/:id": return store.getPost(id)
+    case "PATCH posts/:id": return store.updatePost(id, await readJson(req))
+    case "DELETE posts/:id": await store.deletePost(id); return { ok: true }
+    case "GET posts/:id/history": return store.postHistory(id)
+    case "POST reorder": {
+      const body = await readJson(req)
+      if (!Array.isArray(body.ids)) throw new HttpError(400, "ids obrigatório")
+      return { moved: await store.reorder(body.status, body.ids) }
+    }
+    case "GET profile": return store.getProfile()
+    case "PUT profile": return store.setProfile((await readJson(req)).content)
+    case "GET pillars": return store.listPillars()
+    case "POST pillars": return store.savePillar(await readJson(req))
+    case "PATCH pillars/:id": return store.savePillar({ ...await readJson(req), id })
+    case "DELETE pillars/:id": await store.deletePillar(id); return { ok: true }
+    case "GET news": return store.listNews({ status: q.get("status") || undefined, text: q.get("texto") || undefined, limit: 200 })
+    case "PATCH news/:id": {
+      const body = await readJson(req)
+      return store.setNewsStatus(id, body.status, body.post_id)
+    }
+    case "POST news/:id/idea": {
+      const news = await store.getNews(id)
+      const post = await store.createPost({ title: news.title, notes: news.summary, source_urls: [news.url] })
+      await store.setNewsStatus(id, "usado", post.id)
+      return post
+    }
+    case "POST news/refresh": return feeds.refreshAll()
+    case "GET sources": return store.listSources()
+    case "POST sources": {
+      const source = await store.addSource(await readJson(req))
+      await feeds.refreshOne(source.id)
+      return source
+    }
+    case "PATCH sources/:id": return store.updateSource(id, await readJson(req))
+    case "DELETE sources/:id": await store.deleteSource(id); return { ok: true }
+    default: throw new HttpError(404, "Rota não encontrada")
+  }
+}
+
+// ---------- arquivos estáticos ----------
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" }
+
+async function serveStatic(res, pathname) {
+  const file = pathname === "/" ? "index.html" : pathname.slice(1)
+  const full = path.join(ROOT, "public", path.normalize(file))
+  if (!full.startsWith(path.join(ROOT, "public") + path.sep)) throw new HttpError(404, "Não encontrado")
+  try {
+    const body = await readFile(full)
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(full)] ?? "application/octet-stream",
+      "Cache-Control": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+    }).end(body)
+  } catch {
+    // SPA: rotas desconhecidas sem extensão caem no index.
+    if (!path.extname(file)) return serveStatic(res, "/")
+    throw new HttpError(404, "Não encontrado")
+  }
+}
+
+// ---------- servidor ----------
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", PUBLIC_URL)
+  try {
+    if (url.pathname === "/health") return sendJson(res, 200, { ok: true })
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") return await handleMcp(req, res)
+    if (await auth.handle(req, res, url, readBody)) return
+    if (!auth.hasSession(req)) {
+      if (url.pathname.startsWith("/api/")) return sendJson(res, 401, { error: "Faça login" })
+      if (["/manifest.webmanifest", "/icon.svg"].includes(url.pathname)) return await serveStatic(res, url.pathname)
+      res.writeHead(303, { Location: `/login?next=${encodeURIComponent(url.pathname)}` }).end()
+      return
+    }
+    if (url.pathname.startsWith("/api/")) return sendJson(res, 200, await handleApi(req, res, url))
+    if (req.method !== "GET") throw new HttpError(405, "Método não permitido")
+    await serveStatic(res, url.pathname)
+  } catch (error) {
+    const status = error instanceof HttpError ? error.status : error instanceof UserError ? 400 : 500
+    if (status === 500) console.error(`${req.method} ${url.pathname} failed:`, error)
+    if (!res.headersSent) sendJson(res, status, { error: status === 500 ? "Erro interno" : error.message })
+  }
+})
+
+await store.migrate(path.join(ROOT, "migrations"))
+
+if (process.argv[2] === "token") {
+  // node server.mjs token "nome do cliente" [dias] → token pessoal para clientes MCP sem OAuth.
+  console.log(await auth.createPersonalToken(process.argv[3] ?? "pessoal", Number(process.argv[4] ?? 365)))
+  process.exit(0)
+}
+
+server.listen(PORT, () => console.log(`conteudo-lenke on :${PORT} (${PUBLIC_URL})`))
+
+if (FEED_INTERVAL_MINUTES > 0) {
+  const refresh = () => feeds.refreshAll()
+    .then((results) => console.log(`feeds: ${results.map((r) => `${r.fonte}=${r.erro ? "erro" : r.novos}`).join(", ")}`))
+    .catch((error) => console.error("feeds failed:", error))
+  setTimeout(refresh, 20_000)
+  setInterval(refresh, FEED_INTERVAL_MINUTES * 60_000)
+}

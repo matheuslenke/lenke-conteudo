@@ -1,0 +1,44 @@
+# Usado pelo Dokploy (projeto "Conteúdo Lenke"). A imagem é construída localmente por ./deploy.sh.
+# Variáveis (aba Environment do Dokploy): POSTGRES_PASSWORD, PUBLIC_URL, OWNER_EMAIL,
+# OWNER_PASSWORD_HASH (bcrypt; escape cada $ como $$), SESSION_SECRET.
+services:
+  app:
+    pull_policy: never
+    image: lenke-conteudo:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://conteudo:${POSTGRES_PASSWORD}@conteudo-db:5432/conteudo
+      PUBLIC_URL: ${PUBLIC_URL}
+      OWNER_EMAIL: ${OWNER_EMAIL}
+      OWNER_PASSWORD_HASH: ${OWNER_PASSWORD_HASH}
+      SESSION_SECRET: ${SESSION_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        # Nome único: "db"/"app" são ambíguos na rede compartilhada do Dokploy.
+        aliases: [conteudo-app]
+      dokploy-network: {}
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: conteudo
+      POSTGRES_DB: conteudo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conteudo -d conteudo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases: [conteudo-db]
+volumes:
+  db-data:
+networks:
+  dokploy-network:
+    external: true
