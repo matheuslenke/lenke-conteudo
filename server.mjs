@@ -198,8 +198,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, await handleApi(req, res, url))
     }
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Método não permitido")
-    // Arquivos do build (JS, CSS, ícones, manifest, service worker) não têm dados: são públicos.
-    const file = url.pathname !== "/" && url.pathname !== "/index.html" ? await distFile(url.pathname) : null
+    // Arquivos do build (JS, CSS, ícones, manifest, service worker e a casca index.html) não têm
+    // dados: são públicos. O service worker precisa baixar /index.html para instalar.
+    const file = url.pathname !== "/" ? await distFile(url.pathname) : null
     if (file) return await sendFile(res, file)
     if (path.extname(url.pathname)) throw new HttpError(404, "Não encontrado")
     // Navegação: o app exige sessão.
