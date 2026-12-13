@@ -119,7 +119,7 @@ function DayCell({ day, other, today, posts }: { day: string; other: boolean; to
   return (
     <div ref={setNodeRef} className={cn("group relative flex min-h-[118px] min-w-0 flex-col gap-1 border-r border-b border-line-subtle p-1.5 transition-colors [&:nth-child(7n)]:border-r-0", other && "bg-sunken/30", isOver && "bg-accent-soft")}>
       <div className="flex items-center justify-between">
-        <span className={cn("grid size-6 place-items-center rounded-full font-mono text-[12px] tabular-nums", today ? "bg-accent font-semibold text-white" : other ? "text-ink-4" : "text-ink-2")}>{Number(day.slice(8))}</span>
+        <span className={cn("grid size-6 place-items-center rounded-none font-mono text-[12px] tabular-nums", today ? "bg-accent font-semibold text-white" : other ? "text-ink-4" : "text-ink-2")}>{Number(day.slice(8))}</span>
         <button aria-label="Novo post neste dia" onClick={() => openEditor(null, { scheduled_at: `${day}T12:00:00.000Z` })} className="grid size-6 place-items-center rounded-sm text-ink-3 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-sunken focus-visible:opacity-100"><CalendarPlus className="size-3.5" /></button>
       </div>
       {posts.map((post) => <CalendarChip key={post.id} post={post} />)}
@@ -133,7 +133,7 @@ function CalendarChip({ post }: { post: Post }) {
   return (
     <button ref={setNodeRef} {...listeners} onClick={() => openEditor(post.id)} title={`${post.title} — ${STATUS_LABEL[post.status]}`}
       className={cn("tactile flex min-w-0 items-center gap-1.5 rounded-sm bg-surface px-1.5 py-1 text-left text-[12px] shadow-xs ring-1 ring-line-subtle hover:ring-line", isDragging && "opacity-30", post.status === "publicado" && "opacity-60")}>
-      <span className="h-3.5 w-[3px] shrink-0 rounded-full" style={{ background: STATUS_COLOR[post.status] }} />
+      <span className="h-3.5 w-[3px] shrink-0 rounded-none" style={{ background: STATUS_COLOR[post.status] }} />
       <span className="font-mono text-[11px] text-ink-3">{fmtTime(whenOf(post))}</span>
       <span className={cn("min-w-0 flex-1 truncate font-medium", post.status === "publicado" && "line-through")}>{post.title}</span>
     </button>
@@ -156,7 +156,7 @@ function MobileMonth({ month, today, byDay, direction }: { month: string; today:
               const isSelected = day === selected
               return (
                 <button key={day} onClick={() => { haptic(5); setSelected(day) }} className="flex h-12 flex-col items-center justify-center gap-1">
-                  <span className={cn("grid size-8 place-items-center rounded-full font-mono text-[15px] tabular-nums transition-colors", isSelected ? "bg-accent font-semibold text-white" : day === today ? "font-semibold text-accent-text" : day.slice(0, 7) !== month ? "text-ink-4" : "text-ink-1")}>{Number(day.slice(8))}</span>
+                  <span className={cn("grid size-8 place-items-center rounded-none font-mono text-[15px] tabular-nums transition-colors", isSelected ? "bg-accent font-semibold text-white" : day === today ? "font-semibold text-accent-text" : day.slice(0, 7) !== month ? "text-ink-4" : "text-ink-1")}>{Number(day.slice(8))}</span>
                   <span className="flex h-1.5 gap-0.5">{posts.slice(0, 3).map((p) => <StatusDot key={p.id} color={STATUS_COLOR[p.status]} className="size-1.5" />)}</span>
                 </button>
               )
@@ -166,11 +166,11 @@ function MobileMonth({ month, today, byDay, direction }: { month: string; today:
       </div>
       <section>
         <SectionLabel>{new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${selected}T12:00:00Z`))}</SectionLabel>
-        <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line-subtle">
+        <div className="overflow-hidden panel">
           {list.length ? list.map((post) => (
             <button key={post.id} onClick={() => openEditor(post.id)} className="flex w-full items-center gap-3 border-b border-line-subtle px-4 py-3 text-left last:border-0 active:bg-sunken">
               <span className="w-11 font-mono text-[13px] text-ink-3">{fmtTime(whenOf(post))}</span>
-              <span className="h-8 w-[3px] rounded-full" style={{ background: STATUS_COLOR[post.status] }} />
+              <span className="h-8 w-[3px] rounded-none" style={{ background: STATUS_COLOR[post.status] }} />
               <span className="min-w-0 flex-1"><span className="block truncate text-[16px] font-medium">{post.title}</span><span className="flex items-center gap-1.5 text-[13px] text-ink-3"><PlatformIcon platform={post.platform} className="size-3.5" />{STATUS_LABEL[post.status]}</span></span>
             </button>
           )) : (

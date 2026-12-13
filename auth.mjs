@@ -167,32 +167,40 @@ export function createAuth({ pool, publicUrl, ownerEmail, passwordHash, sessionS
   function page(title, inner) {
     return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${escapeHtml(title)}</title>
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#c40e24">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Conteúdo">
 <style>
-  :root{color-scheme:light dark;--bg:#f2f2f7;--glass:rgb(255 255 255/.72);--edge:rgb(255 255 255/.7);--stroke:rgb(0 0 0/.06);--ink:#000000e6;--ink2:#3c3c43;--ink3:#6b6b73;--field:#fff;--line:rgb(60 60 67/.2);--accent:#6538f0;--accent-h:#5225d6;--danger:#c4162a;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  @media (prefers-color-scheme:dark){:root{--bg:#0b0b10;--glass:rgb(24 24 28/.66);--edge:rgb(255 255 255/.09);--stroke:rgb(255 255 255/.07);--ink:#fff;--ink2:#ebebf5;--ink3:#98989f;--field:#1c1c1e;--line:rgb(255 255 255/.14);--accent:#7c5cff;--accent-h:#8f72ff;--danger:#ff6b61}}
+  @font-face{font-family:Silkscreen;src:url(/fonts/silkscreen-400.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Sora;font-weight:700;src:url(/fonts/sora-700.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Inter;font-weight:400;src:url(/fonts/inter-400.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Inter;font-weight:600;src:url(/fonts/inter-600.woff2) format("woff2");font-display:swap}
+  /* Lenke Pixel: login é momento de marca — vermelho da foto, revoada tonal andando, cartão preto com sombra dura amarela. */
+  :root{color-scheme:dark;--preto:#07070b;--grafite:#12121a;--linha:#2a2a3a;--vermelho:#c40e24;--neon:#ff2e3f;--amarelo:#ffd23f;--azul:#00a3ff;--gelo:#f4f6ff;--cinza:#9aa3b8;--erro:#ff8a95;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-  body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;background:radial-gradient(40vmax 40vmax at 15% 10%,rgb(124 92 255/.32),transparent 60%),radial-gradient(36vmax 36vmax at 90% 25%,rgb(48 176 199/.22),transparent 62%),radial-gradient(42vmax 42vmax at 55% 105%,rgb(255 45 85/.14),transparent 60%)}
-  main{width:min(400px,100%);padding:32px 28px 28px;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--stroke),0 30px 80px rgb(0 0 0/.18);animation:in .5s linear(0,.045,.268,.543,.782,.949,1.042,1.078,1.078,1.049,1.018,1,.994,.995,.998,1)}
-  @keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
-  @media (prefers-reduced-motion:reduce){main{animation:none}}
-  .mark{width:56px;height:56px;border-radius:28%;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,#9a7dff,#6538f0 55%,#3f1ba8);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 10px 26px rgb(101 56 240/.4)}
-  h1{font-size:28px;line-height:1.1;letter-spacing:-.026em;font-weight:800;margin:0 0 6px}
-  p{margin:0 0 20px;line-height:1.45;color:var(--ink3);font-size:15px}
-  label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:14px 0 6px}
-  input{width:100%;height:46px;padding:0 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:16px;background:var(--field);color:var(--ink);outline:none;transition:box-shadow .15s}
-  input:focus{box-shadow:inset 0 0 0 2px var(--accent)}
-  button{margin-top:22px;width:100%;height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgb(101 56 240/.3);transition:transform .45s linear(0,.045,.268,.543,.782,.949,1.042,1.078,1.049,1.018,1,.995,1),background .15s}
-  button:hover{background:var(--accent-h)}button:active{transform:scale(.97);transition-duration:.09s}
-  .err{color:var(--danger);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:rgb(255 59 48/.1)}
-  ul{margin:0 0 6px;padding:12px 14px 12px 30px;font-size:14px;line-height:1.55;color:var(--ink2);border-radius:14px;background:rgb(14 159 154/.1)}
-  small{display:block;margin-top:16px;color:var(--ink3);font-size:12px;word-break:break-all;text-align:center}
-  strong{color:var(--ink)}
-</style></head><body><main><div class="mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></div>${inner}</main></body></html>`
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--vermelho);color:var(--gelo);padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow-x:clip}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--preto);opacity:.2;-webkit-mask:url(/patterns/ducks-mask.svg) 0 0/384px 136px repeat;mask:url(/patterns/ducks-mask.svg) 0 0/384px 136px repeat;animation:drift 24s steps(48,end) infinite}
+  @keyframes drift{to{-webkit-mask-position:384px 136px;mask-position:384px 136px}}
+  main{position:relative;z-index:1;width:min(400px,100%);padding:30px 26px 26px;background:var(--preto);box-shadow:inset 0 0 0 1px var(--linha);filter:drop-shadow(8px 8px 0 var(--amarelo));animation:in .5s linear(0,.045,.268,.543,.782,.949,1.042,1.078,1.078,1.049,1.018,1,.994,.995,.998,1)}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}}
+  @media (prefers-reduced-motion:reduce){main,body::before{animation:none}}
+  .mark{display:flex;align-items:center;gap:12px;margin-bottom:22px;font:400 16px Silkscreen,ui-monospace,monospace;text-transform:uppercase}
+  .mark img{width:52px;height:52px;image-rendering:pixelated;filter:drop-shadow(3px 3px 0 var(--amarelo))}
+  .mark b{color:var(--neon);font-weight:400}
+  h1{font:700 28px/1.1 Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+  p{margin:0 0 20px;line-height:1.5;color:var(--cinza);font-size:15px}
+  label{display:block;font:500 11.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#c3cadf;margin:14px 0 6px}
+  input{width:100%;height:46px;padding:0 14px;border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--linha);font:inherit;font-size:16px;background:var(--grafite);color:var(--gelo);outline:none;transition:box-shadow .12s}
+  input:focus{box-shadow:inset 0 0 0 2px var(--azul),3px 3px 0 var(--azul)}
+  button{margin-top:24px;width:100%;height:48px;border:0;border-radius:0;background:var(--vermelho);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:4px 4px 0 var(--amarelo);transition:transform .12s,box-shadow .12s,background .12s}
+  button:hover{background:#e01a30;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--amarelo)}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--amarelo);transition-duration:.06s}
+  button:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+  .err{color:var(--erro);font-size:14px;margin:0 0 6px;padding:10px 12px;background:rgb(255 107 120/.12);box-shadow:inset 3px 0 0 var(--neon)}
+  ul{margin:0 0 6px;padding:12px 14px 12px 30px;font-size:14px;line-height:1.55;color:#c3cadf;background:rgb(0 163 255/.1);box-shadow:inset 3px 0 0 var(--azul)}
+  small{display:block;margin-top:16px;color:var(--cinza);font-size:12px;word-break:break-all;text-align:center;font-family:"JetBrains Mono",ui-monospace,monospace}
+  strong{color:var(--gelo)}
+</style></head><body><main><div class="mark"><img src="/icons/icon.svg" alt="" width="52" height="52"><span>lenke<b>.</b>ai</span></div>${inner}</main></body></html>`
   }
 
   function loginFields(email) {
@@ -316,7 +324,7 @@ ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
   const html = (res, status, body, extra = {}) =>
     res.writeHead(status, {
       "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*",
       "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...extra,
     }).end(body)
 

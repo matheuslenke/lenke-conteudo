@@ -1,208 +1,220 @@
 /* ==========================================================================
-   Lenke Glass — design system do Conteúdo Lenke
-   Base: Apple Human Interface Guidelines (cores de sistema, materiais, tipografia
-   SF, alvos de 44pt) + glassmorphism (vidro só no "chrome": barras, sidebar,
-   folhas e popovers; o conteúdo fica em superfícies sólidas e legíveis).
-   Orçamento visual 70/20/10: neutros / tinta e estrutura / acento Iris.
+   Lenke Pixel — design system do Conteúdo Lenke (v4, a partir do DS v3 da marca)
+   Pixel art premium: preto de verdade, vermelho da foto, azul de apoio tech e o
+   amarelo do patinho revisor. Canto em degrau, sombra dura sem blur, dithering
+   só nas bordas e a revoada de patinhos como textura de fundo.
+   Hierarquia: vermelho manda · azul apoia · amarelo assina.
+   Escuro é o modo padrão; o claro troca só fundo e tinta, e escurece os acentos
+   onde eles viram texto pequeno (AA em tudo).
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* ---------- Marca ---------- */
-  --iris-50: #f3efff;
-  --iris-100: #e6dcff;
-  --iris-300: #bda6ff;
-  --iris-400: #a78bff;
-  --iris-500: #7c5cff;
-  --iris-600: #6538f0; /* acento principal (6.2:1 sobre branco) */
-  --iris-700: #5225d6;
-  --iris-800: #3f1ba8;
+  /* ---------- Paleta da marca (não muda entre temas) ---------- */
+  --preto: #07070b;
+  --grafite: #12121a;
+  --grafite-claro: #1e1e2a;
+  --linha-escura: #2a2a3a;
+  --vermelho: #ff2e3f;          /* neon: palavra-chave, assinatura */
+  --vermelho-profundo: #c40e24; /* o vermelho da foto: fundo de CTA (5.9:1 com branco) */
+  --vermelho-claro: #ff6b78;    /* texto pequeno vermelho sobre preto */
+  --azul: #2e6bff;
+  --azul-eletrico: #00a3ff;
+  --azul-gelo: #8fd8ff;
+  --amarelo: #ffd23f;           /* patinho */
+  --amarelo-sombra: #f0b41e;
+  --ambar: #8a5e00;             /* amarelo que virou texto no claro */
+  --laranja: #ff8a3d;           /* bico: micro-acento */
+  --branco-gelo: #f4f6ff;
+  --cinza: #9aa3b8;
 
-  /* ---------- Cores de sistema (Apple) — só para estado ---------- */
-  --sys-blue: #007aff;
-  --sys-green: #34c759;
-  --sys-orange: #ff9500;
-  --sys-yellow: #ffcc00;
-  --sys-red: #ff3b30;
-  --sys-pink: #ff2d55;
-  --sys-indigo: #5856d6;
-  --sys-teal: #30b0c7;
-  --sys-gray: #8e8e93;
+  /* ---------- Cores de estado (status do fluxo, gráficos) ---------- */
+  --sys-blue: #1d4ed8;
+  --sys-green: #15803d;
+  --sys-orange: #c2410c;
+  --sys-yellow: #f0b41e;
+  --sys-red: #c40e24;
+  --sys-pink: #be185d;
+  --sys-indigo: #2e6bff;
+  --sys-teal: #0e7490;
+  --sys-gray: #6b7489;
 
-  /* ---------- Fundo e superfícies ---------- */
-  --bg: #f2f2f7;                         /* systemGroupedBackground */
-  --bg-aurora-1: rgb(124 92 255 / .22);  /* manchas de cor atrás do vidro */
-  --bg-aurora-2: rgb(48 176 199 / .16);
-  --bg-aurora-3: rgb(255 45 85 / .10);
-  --surface: #ffffff;                    /* cartões, listas */
-  --surface-2: #f7f7fa;                  /* campos, linhas alternadas */
-  --surface-3: #ececf1;                  /* hover sólido */
-  --surface-sunken: rgb(118 118 128 / .12); /* segmented control, trilhos */
+  /* ---------- Fundo e superfícies (claro) ---------- */
+  --bg: #f4f6ff;
+  --surface: #ffffff;
+  --surface-2: #eef1fc;
+  --surface-3: #e4e9fa;
+  --surface-sunken: rgb(7 7 11 / .06);
 
-  /* ---------- Materiais (vidro) ---------- */
-  --glass-ultrathin: rgb(255 255 255 / .38);
-  --glass-thin: rgb(255 255 255 / .55);
-  --glass-regular: rgb(255 255 255 / .70);
-  --glass-thick: rgb(255 255 255 / .84);
-  --glass-blur: 24px;
-  --glass-saturate: 180%;
-  --glass-edge: rgb(255 255 255 / .65);  /* realce de 1px no topo do vidro */
-  --glass-stroke: rgb(0 0 0 / .06);
+  /* Chrome (barras, sidebar, folhas): quase opaco, com um blur curto por cima da revoada. */
+  --glass-ultrathin: rgb(244 246 255 / .72);
+  --glass-thin: rgb(244 246 255 / .88);
+  --glass-regular: rgb(244 246 255 / .92);
+  --glass-thick: rgb(255 255 255 / .96);
+  --glass-blur: 10px;
+  --glass-saturate: 120%;
+  --glass-edge: transparent;
+  --glass-stroke: var(--line);
 
-  /* ---------- Tinta (labels Apple) ---------- */
-  --ink-1: #000000e6;     /* label */
-  --ink-2: #3c3c43;       /* secondaryLabel (sólido para contraste AA) */
-  --ink-3: #6b6b73;       /* tertiaryLabel */
-  --ink-4: #a1a1a8;       /* placeholder, desativado */
+  /* ---------- Tinta ---------- */
+  --ink-1: #07070b;
+  --ink-2: #2a3042;
+  --ink-3: #454e66;   /* 7.9:1 sobre #f4f6ff */
+  --ink-4: #8a93ab;
   --ink-on-accent: #ffffff;
 
   /* ---------- Linhas ---------- */
-  --line-subtle: rgb(60 60 67 / .12);
-  --line: rgb(60 60 67 / .20);
-  --line-strong: rgb(60 60 67 / .32);
+  --line-subtle: #e1e6f7;
+  --line: #d3daf2;
+  --line-strong: #aeb9de;
 
-  /* ---------- Acento e semânticas ---------- */
-  --accent: var(--iris-600);
-  --accent-hover: var(--iris-700);
-  --accent-press: var(--iris-800);
-  --accent-text: var(--iris-600);
-  --accent-soft: rgb(101 56 240 / .10);
-  --accent-ring: rgb(101 56 240 / .38);
-  --ai: #0e9f9a;          /* trilho de IA / automação (assistente via MCP) */
-  --ai-text: #0a7671;
-  --ai-soft: rgb(14 159 154 / .12);
-  --danger: #c4162a;
-  --danger-soft: rgb(255 59 48 / .12);
-  --success-text: #1e7f3b;
-  --warning-text: #9a5b00;
-  --info-text: #0066d6;
+  /* ---------- Papéis semânticos ---------- */
+  --accent: var(--vermelho-profundo);          /* vermelho manda: CTA, item ativo */
+  --accent-hover: #a50b1e;
+  --accent-press: #8a0918;
+  --accent-text: var(--vermelho-profundo);     /* 6.2:1 sobre branco gelo */
+  --accent-soft: rgb(196 14 36 / .09);
+  --accent-ring: var(--azul);                  /* foco é sempre azul, como no DS */
+  --ai: var(--azul);                           /* azul apoia: assistente/MCP, dado, link */
+  --ai-text: #1d4ed8;
+  --ai-soft: rgb(46 107 255 / .10);
+  --duck: var(--amarelo);                      /* amarelo assina: selo, sombra dura */
+  --duck-text: var(--ambar);
+  --duck-soft: rgb(255 210 63 / .28);
+  --danger: #a3112a;
+  --danger-soft: rgb(163 17 42 / .09);
+  --success-text: #15803d;
+  --warning-text: var(--ambar);
+  --info-text: #1d4ed8;
 
   /* ---------- Status do fluxo de conteúdo ---------- */
-  --st-ideia: var(--sys-yellow);
-  --st-roteiro: var(--sys-blue);
-  --st-producao: var(--sys-orange);
-  --st-edicao: var(--sys-pink);
-  --st-agendado: var(--sys-indigo);
-  --st-publicado: var(--sys-green);
-  --st-arquivado: var(--sys-gray);
+  --st-ideia: var(--amarelo-sombra);
+  --st-roteiro: var(--azul-eletrico);
+  --st-producao: var(--laranja);
+  --st-edicao: #e0457b;
+  --st-agendado: var(--azul);
+  --st-publicado: #22a559;
+  --st-arquivado: var(--cinza);
 
-  /* ---------- Tipografia (SF Pro no Apple, Inter/Segoe/Roboto fora) ---------- */
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, "Nunito", var(--font-ui);
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  /* ---------- Pattern e textura ---------- */
+  --pattern-ink: var(--ink-1);
+  --pattern-opacity: .045;
+  --pattern-size: 384px 136px;   /* ladrilho 192×68 em 2× (pixel de 2px, nítido) */
+  --dither-ink: var(--vermelho);
 
-  /* Escala dinâmica (Apple Text Styles, em px a 100%) */
-  --t-large-title: 34px;  /* lh 41, bold  */
-  --t-title-1: 28px;      /* lh 34 */
-  --t-title-2: 22px;      /* lh 28 */
-  --t-title-3: 20px;      /* lh 25, semibold */
-  --t-headline: 17px;     /* semibold */
-  --t-body: 17px;
+  /* ---------- Tipografia ---------- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-pixel: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+  --font-rounded: var(--font-display);
+
+  --t-large-title: 34px;
+  --t-title-1: 28px;
+  --t-title-2: 22px;
+  --t-title-3: 20px;
+  --t-headline: 17px;
+  --t-body: 16px;
   --t-callout: 16px;
   --t-subhead: 15px;
   --t-footnote: 13px;
   --t-caption-1: 12px;
   --t-caption-2: 11px;
-  --tracking-tight: -0.022em;
-  --tracking-display: -0.026em;
+  --tracking-tight: -0.01em;
+  --tracking-display: -0.02em;
 
-  /* ---------- Geometria concêntrica ---------- */
-  --r-xs: 6px;    /* chips de código, kbd */
-  --r-sm: 8px;    /* botões de ícone */
-  --r-md: 12px;   /* campos, linhas */
-  --r-lg: 16px;   /* cartões */
-  --r-xl: 22px;   /* folhas, modais, popovers */
-  --r-2xl: 28px;  /* hero, login */
-  --r-pill: 999px;
+  /* ---------- Forma: canto vivo, degrau em clip-path ---------- */
+  --r-xs: 0px; --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-xl: 0px; --r-2xl: 0px; --r-pill: 0px;
+  --step: 4px;        /* degrau padrão (cards, campos de destaque) */
+  --step-sm: 2px;     /* degrau de tag e botão pequeno */
+  --step-lg: 6px;     /* hero, capa, folha */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
-  --touch: 44px;          /* alvo mínimo (HIG) */
-  --bar-h: 56px;          /* linha-datum: sidebar, top bar, inspetor */
-  --tabbar-h: 54px;
-  --sidebar-w: 248px;
+  --touch: 44px;
+  --bar-h: 56px;
+  --tabbar-h: 56px;
+  --sidebar-w: 252px;
 
-  /* ---------- Sombras (suaves; a borda faz a elevação) ---------- */
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / .05);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / .04), 0 2px 8px rgb(0 0 0 / .05);
-  --shadow-md: 0 2px 6px rgb(0 0 0 / .05), 0 10px 30px rgb(0 0 0 / .08);
-  --shadow-lg: 0 8px 24px rgb(0 0 0 / .10), 0 30px 80px rgb(0 0 0 / .14);
-  --shadow-accent: 0 6px 20px rgb(101 56 240 / .28);
+  /* ---------- Sombra dura: bloco sólido deslocado, sem blur ---------- */
+  --shadow-ink: rgb(7 7 11 / .14);
+  --shadow-xs: 2px 2px 0 var(--shadow-ink);
+  --shadow-sm: 3px 3px 0 var(--shadow-ink);
+  --shadow-md: 4px 4px 0 var(--shadow-ink);
+  --shadow-lg: 6px 6px 0 var(--shadow-ink);
+  --shadow-accent: 4px 4px 0 var(--amarelo);
+  --shadow-ai: 4px 4px 0 var(--azul-eletrico);
 
-  /* ---------- Movimento: duas velocidades ----------
-     Molas (objetos táteis): geradas de stiffness/damping/mass, iguais ao Framer Motion.
-     Ease suave (layout e navegação): quíntica [0.22, 1, 0.36, 1] em 150–220ms. */
+  /* ---------- Movimento ----------
+     Arcade: o objeto “afunda” 2px no clique e a sombra encolhe. Molas só em objetos
+     pequenos (popover, toast, emblema); layout e telas usam ease suave curta. */
   --ease-smooth: cubic-bezier(.22, 1, .36, 1);
   --ease-exit: cubic-bezier(.4, 0, 1, 1);
   --ease-elastic: cubic-bezier(.34, 1.56, .64, 1);
-  --dur-fast: 150ms;
+  --ease-steps: steps(4, end);   /* animações “de sprite” (pattern, cursor) */
+  --dur-fast: 120ms;
   --dur-view: 180ms;
   --dur-drawer: 200ms;
-  /* springPop: stiffness 420, damping 22, mass .75 */
   --spring-pop: linear(0, 0.001, 0.045, 0.141, 0.268, 0.406, 0.543, 0.671, 0.782, 0.875, 0.949, 1.004, 1.042, 1.066, 1.078, 1.081, 1.078, 1.07, 1.06, 1.049, 1.038, 1.027, 1.018, 1.011, 1.004, 1, 0.997, 0.995, 0.994, 0.993, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.998, 0.999, 1, 1, 1, 1, 1.001, 1);
   --spring-pop-ms: 500ms;
-  /* springTab: stiffness 460, damping 36 */
   --spring-tab: linear(0, 0, 0.031, 0.097, 0.183, 0.278, 0.375, 0.469, 0.556, 0.635, 0.705, 0.765, 0.817, 0.859, 0.894, 0.923, 0.945, 0.963, 0.976, 0.986, 0.994, 0.999, 1.003, 1.005, 1.006, 1.007, 1.007, 1.006, 1.006, 1.005, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1.001, 1.001, 1, 1, 1, 1, 1);
   --spring-tab-ms: 460ms;
-  /* springDrawer: stiffness 360, damping 32 */
   --spring-drawer: linear(0, 0, 0.033, 0.103, 0.193, 0.293, 0.394, 0.491, 0.58, 0.659, 0.728, 0.787, 0.836, 0.877, 0.909, 0.935, 0.956, 0.971, 0.983, 0.991, 0.997, 1.001, 1.004, 1.005, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.003, 1.002, 1.002, 1.001, 1.001, 1.001, 1.001, 1, 1, 1, 1);
   --spring-drawer-ms: 520ms;
-  /* springDrop: stiffness 380, damping 16, mass .85 (emblemas, estados vazios) */
   --spring-drop: linear(0, 0, 0.09, 0.286, 0.525, 0.759, 0.955, 1.095, 1.177, 1.207, 1.197, 1.161, 1.112, 1.062, 1.019, 0.987, 0.967, 0.958, 0.958, 0.964, 0.974, 0.984, 0.994, 1.001, 1.006, 1.009, 1.009, 1.008, 1.006, 1.004, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.999, 0.999, 1, 1, 1, 1, 1);
   --spring-drop-ms: 800ms;
 }
 
-/* ---------- Tema escuro ---------- */
+/* ---------- Escuro (padrão da marca) ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0b10;
-  --bg-aurora-1: rgb(124 92 255 / .30);
-  --bg-aurora-2: rgb(48 176 199 / .16);
-  --bg-aurora-3: rgb(255 45 85 / .10);
-  --surface: #1c1c1e;          /* secondarySystemBackground */
-  --surface-2: #232327;
-  --surface-3: #2c2c2e;
-  --surface-sunken: rgb(118 118 128 / .24);
+  --bg: var(--preto);
+  --surface: var(--grafite);
+  --surface-2: #16161f;
+  --surface-3: var(--grafite-claro);
+  --surface-sunken: rgb(154 163 184 / .09);
 
-  --glass-ultrathin: rgb(28 28 32 / .35);
-  --glass-thin: rgb(28 28 32 / .52);
-  --glass-regular: rgb(24 24 28 / .68);
-  --glass-thick: rgb(22 22 26 / .84);
-  --glass-edge: rgb(255 255 255 / .09);
-  --glass-stroke: rgb(255 255 255 / .07);
+  --glass-ultrathin: rgb(7 7 11 / .7);
+  --glass-thin: rgb(7 7 11 / .88);
+  --glass-regular: rgb(10 10 16 / .92);
+  --glass-thick: rgb(18 18 26 / .97);
+  --glass-stroke: var(--line);
 
-  --ink-1: #ffffff;
-  --ink-2: #ebebf5;
-  --ink-3: #98989f;
-  --ink-4: #636369;
+  --ink-1: var(--branco-gelo);
+  --ink-2: #c3cadf;
+  --ink-3: var(--cinza);   /* 7.6:1 sobre #07070b */
+  --ink-4: #5e6578;
 
-  --line-subtle: rgb(255 255 255 / .07);
-  --line: rgb(255 255 255 / .12);
-  --line-strong: rgb(255 255 255 / .22);
+  --line-subtle: #1c1c28;
+  --line: var(--linha-escura);
+  --line-strong: #3d3d55;
 
-  --accent: #7c5cff;
-  --accent-hover: #8f72ff;
-  --accent-press: #6538f0;
-  --accent-text: var(--iris-400); /* 6.3:1 sobre #1c1c1e */
-  --accent-soft: rgb(167 139 255 / .16);
-  --accent-ring: rgb(167 139 255 / .5);
-  --ai: #3dd6cf;
-  --ai-text: #3dd6cf;
-  --ai-soft: rgb(61 214 207 / .14);
-  --danger: #ff6b61;
-  --danger-soft: rgb(255 69 58 / .16);
-  --success-text: #30d158;
-  --warning-text: #ffb340;
-  --info-text: #409cff;
+  --accent: var(--vermelho-profundo);
+  --accent-hover: #e01a30;
+  --accent-press: #a50b1e;
+  --accent-text: var(--vermelho-claro);  /* 6.4:1 sobre #12121a */
+  --accent-soft: rgb(255 46 63 / .14);
+  --accent-ring: var(--azul-eletrico);
+  --ai: var(--azul-eletrico);
+  --ai-text: var(--azul-gelo);
+  --ai-soft: rgb(0 163 255 / .14);
+  --duck-text: var(--amarelo);
+  --duck-soft: rgb(255 210 63 / .14);
+  --danger: #ff8a95;
+  --danger-soft: rgb(255 107 120 / .14);
+  --success-text: #4ade80;
+  --warning-text: var(--amarelo);
+  --info-text: var(--azul-gelo);
 
-  --sys-blue: #0a84ff; --sys-green: #30d158; --sys-orange: #ff9f0a; --sys-yellow: #ffd60a;
-  --sys-red: #ff453a; --sys-pink: #ff375f; --sys-indigo: #5e5ce6; --sys-teal: #40c8e0; --sys-gray: #98989d;
+  --sys-blue: #3b82f6; --sys-green: #4ade80; --sys-orange: #ff8a3d; --sys-yellow: #ffd23f;
+  --sys-red: #ff2e3f; --sys-pink: #f472b6; --sys-indigo: #6d8dff; --sys-teal: #22d3ee; --sys-gray: #9aa3b8;
 
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / .4);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 2px 8px rgb(0 0 0 / .25);
-  --shadow-md: 0 2px 6px rgb(0 0 0 / .35), 0 12px 32px rgb(0 0 0 / .35);
-  --shadow-lg: 0 10px 30px rgb(0 0 0 / .45), 0 30px 80px rgb(0 0 0 / .5);
-  --shadow-accent: 0 6px 22px rgb(124 92 255 / .35);
+  --st-ideia: var(--amarelo);
+  --st-publicado: #3ddc84;
+
+  --pattern-ink: var(--branco-gelo);
+  --pattern-opacity: .05;
+
+  --shadow-ink: rgb(42 42 58 / .9);
 }
 
 /* ---------- Movimento reduzido (sistema ou preferência do app) ---------- */
@@ -211,10 +223,12 @@
 }
 :root[data-motion="reduced"] { --dur-fast: 1ms; --dur-view: 1ms; --dur-drawer: 1ms; --spring-pop-ms: 1ms; --spring-tab-ms: 1ms; --spring-drawer-ms: 1ms; --spring-drop-ms: 1ms; }
 
-/* Sem suporte a backdrop-filter: vidro vira superfície quase opaca. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root { --glass-ultrathin: var(--surface); --glass-thin: var(--surface); --glass-regular: var(--surface); --glass-thick: var(--surface); }
+  :root { --glass-ultrathin: var(--bg); --glass-thin: var(--bg); --glass-regular: var(--bg); --glass-thick: var(--surface); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  :root { --glass-ultrathin: var(--surface); --glass-thin: var(--surface); --glass-regular: var(--surface); --glass-thick: var(--surface); --glass-blur: 0px; }
+  :root { --glass-ultrathin: var(--bg); --glass-thin: var(--bg); --glass-regular: var(--bg); --glass-thick: var(--surface); --glass-blur: 0px; --pattern-opacity: 0; }
+}
+@media (prefers-contrast: more) {
+  :root { --pattern-opacity: 0; --line-subtle: var(--line); --line: var(--line-strong); }
 }

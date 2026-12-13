@@ -35,10 +35,10 @@ export function Sheet({ open, onOpenChange, title, description, headerActions, f
       <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs={false}>
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-[60] bg-black/40" />
-          <Drawer.Content className="fixed inset-x-0 bottom-0 z-[61] bg-surface shadow-lg flex max-h-[94dvh] flex-col rounded-t-[var(--r-xl)] outline-none">
-            <div className="mx-auto mt-2 mb-1 h-[5px] w-9 shrink-0 rounded-full bg-line-strong" aria-hidden />
+          <Drawer.Content className="px-steps-top fixed inset-x-0 bottom-0 z-[61] flex max-h-[94dvh] flex-col bg-surface outline-none">
+            <div className="mx-auto mt-2.5 mb-1 flex shrink-0 gap-[3px]" aria-hidden>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="size-[5px] bg-line-strong" />)}</div>
             <header className="flex shrink-0 items-center gap-2 px-4 pt-1 pb-2">
-              <Drawer.Title className="min-w-0 flex-1 truncate font-display text-[17px] font-semibold">{title}</Drawer.Title>
+              <Drawer.Title className="min-w-0 flex-1 truncate font-display text-[18px] font-bold tracking-[var(--tracking-display)]">{title}</Drawer.Title>
               {description ? <Drawer.Description className="sr-only">{description}</Drawer.Description> : null}
               {headerActions}
               <Drawer.Close asChild><Button variant="ghost" size="icon" aria-label="Fechar"><X /></Button></Drawer.Close>
@@ -61,7 +61,7 @@ export function Sheet({ open, onOpenChange, title, description, headerActions, f
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount aria-describedby={description ? undefined : undefined}>
               <motion.div
-                className={cn("glass-thick fixed z-[61] flex flex-col outline-none", variant === "side" ? "inset-y-3 right-3 rounded-[var(--r-xl)] shadow-lg" : "top-1/2 left-1/2 max-h-[86dvh] rounded-[var(--r-xl)] shadow-lg")}
+                className={cn("glass-thick fixed z-[61] flex flex-col outline-none", variant === "side" ? "inset-y-3 right-3 ring-1 ring-line shadow-[-6px_6px_0_var(--shadow-ink)]" : "top-1/2 left-1/2 max-h-[86dvh] ring-1 ring-line shadow-[6px_6px_0_var(--amarelo)]")}
                 style={variant === "side" ? { width: `min(${width}px, calc(100vw - 24px))` } : { width: `min(${width}px, calc(100vw - 32px))`, x: "-50%", y: "-50%" }}
                 initial={variant === "side" ? { x: 40, opacity: 0 } : { scale: 0.96, opacity: 0 }}
                 animate={variant === "side" ? { x: 0, opacity: 1 } : { scale: 1, opacity: 1 }}
@@ -69,7 +69,7 @@ export function Sheet({ open, onOpenChange, title, description, headerActions, f
                 transition={variant === "side" ? { duration: 0.2, ease: MOTION.smoothEase } : MOTION.springPop}
               >
                 <header className="flex h-[var(--bar-h)] shrink-0 items-center gap-2 border-b border-line-subtle pr-3 pl-5">
-                  <Dialog.Title className="min-w-0 flex-1 truncate font-display text-[16px] font-semibold">{title}</Dialog.Title>
+                  <Dialog.Title className="min-w-0 flex-1 truncate font-display text-[17px] font-bold tracking-[var(--tracking-display)]">{title}</Dialog.Title>
                   {description ? <Dialog.Description className="sr-only">{description}</Dialog.Description> : null}
                   {headerActions}
                   <Dialog.Close asChild><Button variant="ghost" size="icon-sm" aria-label="Fechar"><X /></Button></Dialog.Close>

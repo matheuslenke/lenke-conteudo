@@ -26,20 +26,20 @@ export function PostCard({ post, dragging, overlay, showStatus, className, style
 
   return (
     <motion.article
-      transition={MOTION.springPop}
-      whileHover={overlay || dragging ? undefined : { y: -2 }}
+      transition={{ duration: 0.12, ease: MOTION.smoothEase }}
+      whileHover={overlay || dragging ? undefined : { x: -1, y: -1 }}
       onClick={() => openEditor(post.id)}
       onKeyDown={(event) => { if (event.key === "Enter") openEditor(post.id) }}
       tabIndex={0}
       style={style}
       className={cn(
-        "group relative flex cursor-pointer flex-col gap-2 overflow-hidden rounded-lg bg-surface p-3 pl-3.5 text-left shadow-xs ring-1 ring-line-subtle outline-none transition-[box-shadow,opacity] duration-150 hover:shadow-md hover:ring-line focus-visible:ring-2 focus-visible:ring-accent",
+        "group relative flex cursor-pointer flex-col gap-2 overflow-hidden bg-surface p-3 pl-4 text-left shadow-[2px_2px_0_var(--shadow-ink)] ring-1 ring-line ring-inset outline-none transition-[box-shadow,opacity] duration-150 hover:shadow-[4px_4px_0_var(--shadow-ink)] hover:ring-line-strong focus-visible:ring-2 focus-visible:ring-accent-ring",
         dragging && "opacity-35",
-        overlay && "rotate-[1.5deg] cursor-grabbing shadow-lg ring-accent/40",
+        overlay && "rotate-[1.5deg] cursor-grabbing shadow-[6px_6px_0_var(--amarelo)] ring-accent",
         className,
       )}
     >
-      <span className="absolute inset-y-0 left-0 w-[3px]" style={{ background: post.pillar_color ?? "transparent" }} aria-hidden />
+      <span className="absolute inset-y-0 left-0 w-1" style={{ background: post.pillar_color ?? "transparent" }} aria-hidden />
       <div className="flex items-start gap-2">
         <h4 className="min-w-0 flex-1 text-[14px] leading-snug font-semibold text-ink-1">{post.title}</h4>
         <CardMenu post={post} />
@@ -51,7 +51,7 @@ export function PostCard({ post, dragging, overlay, showStatus, className, style
         <span className="inline-flex items-center gap-1"><FormatIcon className="size-3.5" />{FORMAT_LABEL[post.format]}</span>
         {when ? <span className={cn("inline-flex items-center gap-1 font-mono", late && "text-danger")}><CalendarClock className="size-3.5" />{fmtShort(when)}</span> : null}
         {post.metrics?.visualizacoes ? <span className="inline-flex items-center gap-1 font-mono"><Eye className="size-3.5" />{compact(post.metrics.visualizacoes)}</span> : null}
-        {post.created_by === "mcp" ? <span className="inline-flex items-center gap-1 rounded-full bg-ai-soft px-1.5 py-0.5 font-medium text-ai-text" title="Criado pelo assistente via MCP"><Sparkles className="size-3" />IA</span> : null}
+        {post.created_by === "mcp" ? <span className="inline-flex items-center gap-1 bg-ai-soft px-1.5 py-0.5 font-pixel text-[10px] text-ai-text uppercase" title="Criado pelo assistente via MCP"><Sparkles className="size-3" />IA</span> : null}
       </div>
     </motion.article>
   )
@@ -76,7 +76,7 @@ function CardMenu({ post }: { post: Post }) {
   return (
     <Menu>
       <MenuTrigger asChild>
-        <button onClick={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()} aria-label="Ações" className="-m-1 grid size-7 shrink-0 place-items-center rounded-sm text-ink-3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-sunken hover:text-ink-1 data-[state=open]:opacity-100 pointer-coarse:opacity-100">
+        <button onClick={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()} aria-label="Ações" className="-m-1 grid size-7 shrink-0 place-items-center text-ink-3 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-sunken hover:text-ink-1 data-[state=open]:opacity-100 pointer-coarse:opacity-100">
           <Ellipsis className="size-4" />
         </button>
       </MenuTrigger>

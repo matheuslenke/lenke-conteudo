@@ -5,7 +5,7 @@ export interface Prefs { theme: ThemePref; reducedMotion: boolean }
 
 const KEY = "lenke-prefs"
 const listeners = new Set<() => void>()
-let prefs: Prefs = { theme: "system", reducedMotion: false, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }
+let prefs: Prefs = { theme: "dark", reducedMotion: false, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }
 
 const darkQuery = matchMedia("(prefers-color-scheme: dark)")
 
@@ -18,7 +18,7 @@ export function applyPrefs() {
   const theme = resolvedTheme()
   root.dataset.theme = theme
   root.dataset.motion = prefs.reducedMotion ? "reduced" : "auto"
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b0b10" : "#f2f2f7")
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#07070b" : "#f4f6ff")
 }
 
 export function setPrefs(patch: Partial<Prefs>) {

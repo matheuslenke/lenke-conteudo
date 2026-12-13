@@ -1,5 +1,16 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/sora/latin-600.css";
+@import "@fontsource/sora/latin-700.css";
+@import "@fontsource/sora/latin-800.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+@import "@fontsource/silkscreen/latin-400.css";
+@import "@fontsource/silkscreen/latin-700.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -25,6 +36,17 @@
   --color-ai: var(--ai);
   --color-ai-text: var(--ai-text);
   --color-ai-soft: var(--ai-soft);
+  --color-duck: var(--duck);
+  --color-duck-text: var(--duck-text);
+  --color-duck-soft: var(--duck-soft);
+  --color-vermelho: var(--vermelho);
+  --color-vermelho-profundo: var(--vermelho-profundo);
+  --color-azul: var(--azul);
+  --color-azul-eletrico: var(--azul-eletrico);
+  --color-amarelo: var(--amarelo);
+  --color-laranja: var(--laranja);
+  --color-preto: var(--preto);
+  --color-branco-gelo: var(--branco-gelo);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-success: var(--success-text);
@@ -43,6 +65,7 @@
   --font-display: var(--font-display);
   --font-rounded: var(--font-rounded);
   --font-mono: var(--font-mono);
+  --font-pixel: var(--font-pixel);
 
   --radius-xs: var(--r-xs);
   --radius-sm: var(--r-sm);
@@ -56,36 +79,111 @@
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-accent: var(--shadow-accent);
+  --shadow-ai: var(--shadow-ai);
 
   --ease-smooth: var(--ease-smooth);
   --ease-spring-pop: var(--spring-pop);
   --ease-spring-tab: var(--spring-tab);
 }
 
-/* ---------- Materiais de vidro ---------- */
+/* ---------- Chrome: barras, sidebar, folhas ----------
+   Quase opaco com blur curto: a revoada de patinhos aparece por trás sem atrapalhar a leitura. */
 @utility glass {
   background: var(--glass-regular);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
 }
 @utility glass-thin {
   background: var(--glass-thin);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
 }
 @utility glass-thick {
   background: var(--glass-thick);
-  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
-  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
-/* Movimento tátil: escala ao pressionar com mola (todas as superfícies tocáveis). */
+/* Arcade: no clique o objeto afunda 1px na direção da sombra dura. */
 @utility tactile {
-  transition: transform var(--spring-pop-ms) var(--spring-pop), background-color var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out;
-  &:active:not(:disabled) { transform: scale(.97); transition-duration: 90ms; transition-timing-function: ease-out; }
+  transition: transform var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out;
+  &:active:not(:disabled) { transform: translate(1px, 1px); transition-duration: 60ms; }
+}
+
+/* Botão arcade com sombra dura: sobe no hover, afunda no clique e a sombra acompanha. */
+@utility arcade {
+  --arcade-shadow: var(--shadow-ink);
+  box-shadow: 3px 3px 0 var(--arcade-shadow);
+  transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+  @media (hover: hover) {
+    &:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--arcade-shadow); }
+  }
+  &:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--arcade-shadow); transition-duration: 60ms; }
+}
+
+/* Canto em degrau de pixel. --s é o tamanho do degrau; o recorte tem dois degraus por canto. */
+@utility px-steps {
+  --s: var(--px-s, var(--step));
+  clip-path: polygon(calc(var(--s) * 2) 0, calc(100% - var(--s) * 2) 0, calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(var(--s) * 2), 100% calc(var(--s) * 2), 100% calc(100% - var(--s) * 2), calc(100% - var(--s)) calc(100% - var(--s) * 2), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s) * 2) calc(100% - var(--s)), calc(100% - var(--s) * 2) 100%, calc(var(--s) * 2) 100%, calc(var(--s) * 2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s) * 2), 0 calc(100% - var(--s) * 2), 0 calc(var(--s) * 2), var(--s) calc(var(--s) * 2), var(--s) var(--s), calc(var(--s) * 2) var(--s));
+}
+@utility px-steps-sm { --px-s: var(--step-sm); }
+/* Só os cantos de cima em degrau (folha que sobe do rodapé no celular). */
+@utility px-steps-top {
+  --s: var(--step-lg);
+  clip-path: polygon(calc(var(--s) * 2) 0, calc(100% - var(--s) * 2) 0, calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(var(--s) * 2), 100% calc(var(--s) * 2), 100% 100%, 0 100%, 0 calc(var(--s) * 2), var(--s) calc(var(--s) * 2), var(--s) var(--s), calc(var(--s) * 2) var(--s));
+}
+@utility px-steps-lg { --px-s: var(--step-lg); }
+
+/* Borda de pixel: contorno de 2px que respeita o degrau (desenhado por dentro, não é cortado). */
+@utility px-border {
+  box-shadow: inset 0 0 0 2px var(--px-border, var(--line));
+}
+
+/* Painel de conteúdo: superfície sólida, contorno de linha e sombra dura curta. */
+@utility panel {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 3px 3px 0 var(--shadow-ink);
+}
+
+/* Revoada de patinhos: ladrilho tonal (uma cor, em alfas) pintado com a tinta do tema.
+   Use num elemento decorativo absoluto; a cor vem de --pattern-ink e a força de opacity. */
+@utility duck-pattern {
+  background-color: var(--pattern-ink);
+  -webkit-mask: url("/patterns/ducks-mask.svg") 0 0 / var(--pattern-size) repeat;
+  mask: url("/patterns/ducks-mask.svg") 0 0 / var(--pattern-size) repeat;
+  image-rendering: pixelated;
+}
+/* Versão colorida (sprite oficial): só em momento de marca — login, capa, 404. */
+@utility duck-pattern-color {
+  background-image: url("/patterns/ducks-color.svg");
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+/* A revoada anda um ladrilho em passos de sprite (sem interpolar) — 8 quadros por volta. */
+@utility duck-drift {
+  animation: duck-drift 24s steps(48, end) infinite;
+}
+
+/* Dithering: xadrez de pixels que dissolve. Só em borda de hero, capa e folha — nunca atrás de texto. */
+@utility dither {
+  height: 16px;
+  background-image: conic-gradient(from 90deg, var(--dither-ink) 90deg, transparent 90deg 180deg, var(--dither-ink) 180deg 270deg, transparent 270deg);
+  background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+@utility dither-up {
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent);
+  mask-image: linear-gradient(0deg, #000, transparent);
+}
+
+/* Rótulo pixel (Silkscreen): só texto curto — seção, tag, número. */
+@utility pixel-label {
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-weight: 400;
 }
 
 @utility scrollbar-none {
@@ -108,58 +206,57 @@
     color: var(--ink-1);
     font-family: var(--font-ui);
     font-size: 15px;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior-y: none;
   }
-  /* Aurora: manchas de cor fixas que dão profundidade ao vidro. */
+  /* Revoada fixa atrás de tudo: textura, não enfeite. Some com “reduzir transparência” e alto contraste. */
   body::before {
     content: "";
     position: fixed;
-    inset: -20vmax;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(40vmax 40vmax at 12% 8%, var(--bg-aurora-1), transparent 60%),
-      radial-gradient(36vmax 36vmax at 92% 20%, var(--bg-aurora-2), transparent 62%),
-      radial-gradient(42vmax 42vmax at 60% 105%, var(--bg-aurora-3), transparent 60%);
+    opacity: var(--pattern-opacity);
+    background-color: var(--pattern-ink);
+    -webkit-mask: url("/patterns/ducks-mask.svg") 0 0 / var(--pattern-size) repeat;
+    mask: url("/patterns/ducks-mask.svg") 0 0 / var(--pattern-size) repeat;
   }
-  ::selection { background: var(--accent-soft); }
-  :focus-visible { outline: 3px solid var(--accent-ring); outline-offset: 2px; border-radius: 8px; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: var(--amarelo); color: var(--preto); }
+  :focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 3px; }
   button, [role="button"] { cursor: pointer; -webkit-user-select: none; user-select: none; }
   input, textarea, select { font: inherit; color: inherit; }
-  /* Evita zoom do iOS ao focar campos (fonte ≥ 16px no toque). */
   @media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
   * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 }
 
-/* Sonner (toasts) com o material de vidro. */
+@keyframes duck-drift { to { -webkit-mask-position: var(--pattern-size); mask-position: var(--pattern-size); background-position: var(--pattern-size); } }
+@media (prefers-reduced-motion: reduce) { .duck-drift { animation: none; } }
+:root[data-motion="reduced"] .duck-drift { animation: none; }
+
+/* Sonner: toast de terminal — grafite, borda de linha, sombra dura amarela. */
 [data-sonner-toaster] [data-sonner-toast] {
   background: var(--glass-thick) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
   color: var(--ink-1) !important;
-  border: 0 !important;
-  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke), var(--shadow-lg) !important;
-  border-radius: var(--r-lg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 4px 4px 0 var(--amarelo) !important;
+  border-radius: 0 !important;
   font-family: var(--font-ui) !important;
 }
 [data-sonner-toast] [data-description] { color: var(--ink-3) !important; }
 
-/* Vaul: alça e conteúdo da folha. */
 [data-vaul-drawer] { touch-action: none; }
 
-/* Entrada de popovers/menus com springPop (Radix anima pelo data-state). */
+@keyframes pixel-blink { 0%, 100% { opacity: .25; } 33% { opacity: 1; } }
 @keyframes pop-in {
-  from { opacity: 0; transform: scale(.94) translateY(-4px); }
+  from { opacity: 0; transform: translate(-2px, -4px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .skeleton {
   background: linear-gradient(90deg, var(--surface-sunken) 25%, color-mix(in srgb, var(--surface-sunken) 50%, transparent) 50%, var(--surface-sunken) 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
-  border-radius: var(--r-md);
+  animation: shimmer 1.4s steps(12, end) infinite;
 }

@@ -40,14 +40,14 @@ export function News() {
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <Segmented className="max-md:w-full" value={status || "todas"} onChange={(v) => setStatus(v === "todas" ? "" : (v as NewsStatus))} options={[{ value: "todas", label: "Novas" }, { value: "salvo", label: "Salvas" }, { value: "usado", label: "Usadas" }, { value: "descartado", label: "Descartadas" }]} />
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Filtrar" className="h-9 min-w-0 flex-1 rounded-[10px] bg-sunken/70 px-3 text-[14px] outline-none placeholder:text-ink-3 focus:bg-surface focus:ring-2 focus:ring-accent sm:max-w-56" />
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Filtrar" className="h-9 min-w-0 flex-1 rounded-none bg-sunken/70 px-3 text-[14px] outline-none placeholder:text-ink-3 focus:bg-surface focus:ring-2 focus:ring-accent sm:max-w-56" />
         <Button variant="secondary" size="sm" onClick={onRefresh} disabled={refresh.isPending}>{refresh.isPending ? <Spinner className="size-3.5" /> : <RefreshCw />} Buscar agora</Button>
       </div>
       {isMobile ? (
         <Select ariaLabel="Fonte" value={source || "__todas"} onChange={(v) => setSource(v === "__todas" ? "" : v)} options={[{ value: "__todas", label: "Todas as fontes" }, ...sources.map((name) => ({ value: name, label: name }))]} />
       ) : <div className="flex flex-wrap gap-1.5">
         {["", ...sources].map((name) => (
-          <button key={name || "all"} onClick={() => setSource(name)} className={cn("tactile h-7 shrink-0 rounded-full px-3 text-[12px] font-medium", source === name ? "bg-ink-1 text-surface dark:bg-accent dark:text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle hover:ring-line")}>{name || "Todas as fontes"}</button>
+          <button key={name || "all"} onClick={() => setSource(name)} className={cn("tactile h-7 shrink-0 rounded-none px-3 text-[12px] font-medium", source === name ? "bg-ink-1 text-surface dark:bg-accent dark:text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle hover:ring-line")}>{name || "Todas as fontes"}</button>
         ))}
       </div>}
       {isLoading ? <div className="flex flex-col gap-3">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-28" />)}</div> : items.length ? (
@@ -57,7 +57,7 @@ export function News() {
           </AnimatePresence>
         </motion.ul>
       ) : (
-        <EmptyState icon={<Newspaper />} color="var(--ai)" title="Nada por aqui" action={<Button variant="ai" onClick={onRefresh}><RefreshCw /> Buscar agora</Button>}>
+        <EmptyState icon={<Newspaper />} variant="glasses" title="Nenhuma novidade" action={<Button variant="ai" onClick={onRefresh}><RefreshCw /> Buscar agora</Button>}>
           A coleta roda a cada 2 horas. Você também pode pedir ao assistente: “quais as novidades de IA hoje?”
         </EmptyState>
       )}

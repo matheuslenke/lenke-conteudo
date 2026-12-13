@@ -3,11 +3,12 @@ import * as RTooltip from "@radix-ui/react-tooltip"
 import { motion } from "motion/react"
 import type { ReactNode } from "react"
 
+import { DuckDrop } from "@/components/Duck"
 import { MOTION } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 export function Kbd({ children, className }: { children: ReactNode; className?: string }) {
-  return <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center rounded-xs bg-sunken px-1 font-mono text-[11px] font-medium text-ink-3 ring-1 ring-line-subtle ring-inset", className)}>{children}</kbd>
+  return <kbd className={cn("inline-flex h-5 min-w-5 items-center justify-center bg-sunken px-1 font-mono text-[11px] font-medium text-ink-3 shadow-[inset_0_-2px_0_var(--line)]", className)}>{children}</kbd>
 }
 
 export function Tooltip({ label, children, side = "bottom" }: { label: ReactNode; children: ReactNode; side?: "top" | "bottom" | "left" | "right" }) {
@@ -15,7 +16,7 @@ export function Tooltip({ label, children, side = "bottom" }: { label: ReactNode
     <RTooltip.Root delayDuration={350}>
       <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
       <RTooltip.Portal>
-        <RTooltip.Content side={side} sideOffset={6} className="z-[90] flex items-center gap-2 rounded-sm bg-[#1c1c1e] px-2 py-1 text-[12px] font-medium text-white shadow-md data-[state=delayed-open]:animate-[pop-in_var(--spring-pop-ms)_var(--spring-pop)] dark:bg-[#3a3a3c]">
+        <RTooltip.Content side={side} sideOffset={6} className="z-[90] flex items-center gap-2 bg-preto px-2 py-1 font-mono text-[11.5px] font-medium text-branco-gelo shadow-[3px_3px_0_var(--amarelo)] data-[state=delayed-open]:animate-[pop-in_var(--spring-pop-ms)_var(--spring-pop)] dark:bg-[#1e1e2a]">
           {label}
         </RTooltip.Content>
       </RTooltip.Portal>
@@ -23,24 +24,29 @@ export function Tooltip({ label, children, side = "bottom" }: { label: ReactNode
   )
 }
 
-/** Switch estilo iOS (verde quando ligado, como no sistema). */
+/** Chave de pixel: trilho e polegar quadrados; ligada fica no vermelho da marca. */
 export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (value: boolean) => void; label?: string }) {
   return (
-    <RSwitch.Root checked={checked} onCheckedChange={onChange} aria-label={label} className="relative h-[31px] w-[51px] shrink-0 rounded-full bg-sunken outline-none transition-colors duration-200 data-[state=checked]:bg-sys-green focus-visible:ring-3 focus-visible:ring-accent/40">
-      <RSwitch.Thumb className="block size-[27px] translate-x-[2px] rounded-full bg-white shadow-[0_3px_8px_rgb(0_0_0/.15),0_3px_1px_rgb(0_0_0/.06)] transition-transform duration-[var(--spring-pop-ms)] ease-[var(--spring-pop)] data-[state=checked]:translate-x-[22px]" />
+    <RSwitch.Root checked={checked} onCheckedChange={onChange} aria-label={label} className="relative h-[28px] w-[48px] shrink-0 bg-sunken shadow-[inset_0_0_0_2px_var(--line)] outline-none transition-colors duration-150 data-[state=checked]:bg-accent data-[state=checked]:shadow-none focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-ring">
+      <RSwitch.Thumb className="block size-[20px] translate-x-[4px] bg-white shadow-[2px_2px_0_rgb(7_7_11/.35)] transition-transform duration-150 ease-[var(--ease-steps)] data-[state=checked]:translate-x-[24px]" />
     </RSwitch.Root>
   )
 }
 
+/** Carregando em pixel: três blocos que acendem em sequência (passos, sem interpolar). */
 export function Spinner({ className }: { className?: string }) {
-  return <span className={cn("inline-block size-4 animate-spin rounded-full border-2 border-current border-r-transparent opacity-80", className)} aria-hidden />
+  return (
+    <span className={cn("inline-flex size-4 items-center justify-center gap-[2px]", className)} aria-hidden>
+      {[0, 1, 2].map((i) => <span key={i} className="size-[3px] animate-[pixel-blink_900ms_steps(1,end)_infinite] bg-current" style={{ animationDelay: `${i * 150}ms` }} />)}
+    </span>
+  )
 }
 
 export function StatusDot({ color, className }: { color: string; className?: string }) {
-  return <span className={cn("inline-block size-2 shrink-0 rounded-full", className)} style={{ background: color }} aria-hidden />
+  return <span className={cn("inline-block size-2 shrink-0 rounded-none", className)} style={{ background: color }} aria-hidden />
 }
 
-/** Emblema da marca (momentos de marca: login, vazio, cabeçalhos de seção). */
+/** Emblema da marca: bloco em degrau com sombra dura amarela (login, vazio, cabeçalhos). */
 export function Emblem({ children, color = "var(--accent)", className }: { children: ReactNode; color?: string; className?: string }) {
   return (
     <motion.span
@@ -48,26 +54,26 @@ export function Emblem({ children, color = "var(--accent)", className }: { child
       animate={{ y: 0, rotate: 0, scale: 1, opacity: 1 }}
       whileHover={{ y: -2, scale: 1.06, rotate: -3 }}
       transition={MOTION.springDrop}
-      className={cn("grid size-14 place-items-center rounded-[26%] text-white [&_svg]:size-7", className)}
-      style={{ background: `linear-gradient(145deg, color-mix(in srgb, ${color} 80%, white), ${color})`, boxShadow: `0 10px 26px color-mix(in srgb, ${color} 40%, transparent), inset 0 1px 0 rgb(255 255 255 / .35)` }}
+      className={cn("inline-block drop-shadow-[4px_4px_0_var(--amarelo)]", className)}
     >
-      {children}
+      <span className="px-steps grid size-14 place-items-center text-white [&_svg]:size-7" style={{ background: color }}>{children}</span>
     </motion.span>
   )
 }
 
-export function EmptyState({ icon, title, children, action, color }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode; color?: string }) {
+/** Estado vazio ganha o patinho: humor onde a interface normalmente só frustra. */
+export function EmptyState({ title, children, action, variant = "default" }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode; color?: string; variant?: "default" | "glasses" }) {
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-      <Emblem color={color}>{icon}</Emblem>
-      <h3 className="mt-2 font-display text-[20px] font-bold tracking-[var(--tracking-display)]">{title}</h3>
+      <DuckDrop variant={variant} width={80} />
+      <h3 className="mt-3 pixel-label text-[13px] text-duck-text">{title}</h3>
       {children ? <p className="max-w-sm text-[14px] text-ink-3">{children}</p> : null}
       {action}
     </div>
   )
 }
 
-/** Título de seção no estilo das listas agrupadas do iOS. */
+/** Rótulo de seção em fonte pixel (Silkscreen): curto, nunca frase. */
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
-  return <h3 className={cn("px-1 pb-1.5 text-[12px] font-semibold tracking-wider text-ink-3 uppercase", className)}>{children}</h3>
+  return <h3 className={cn("px-1 pb-1.5 pixel-label text-[12px] text-duck-text", className)}>{children}</h3>
 }

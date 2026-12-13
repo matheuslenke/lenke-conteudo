@@ -102,8 +102,8 @@ export function Board() {
   if (isLoading) return <BoardSkeleton />
   if (!allPosts?.length) {
     return (
-      <EmptyState icon={<Lightbulb />} title="Nenhuma ideia ainda" action={<Button variant="primary" onClick={() => openEditor(null)}><Plus /> Criar a primeira</Button>}>
-        Crie um post aqui, transforme uma novidade em ideia ou peça ao assistente: “use a pauta_da_semana do Conteúdo Lenke”.
+      <EmptyState icon={<Lightbulb />} title="Nenhum post ainda" action={<Button variant="primary" onClick={() => openEditor(null)}><Plus /> Criar a primeira</Button>}>
+        Explica a ideia pro patinho. Se ele entender, vira pauta. Você também pode transformar uma novidade em post ou pedir ao assistente: “use a pauta_da_semana do Conteúdo Lenke”.
       </EmptyState>
     )
   }
@@ -154,8 +154,8 @@ function MobileBoard({ statuses, columns, byId }: { statuses: Status[]; columns:
     <>
       <div className="grid grid-cols-3 gap-1.5">
         {statuses.map((s) => (
-          <button key={s} onClick={() => { haptic(); setStatus(s) }} className={cn("tactile relative flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-medium", s === status ? "text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle")}>
-            {s === status ? <motion.span layoutId="mobile-status" transition={MOTION.springTab} className="absolute inset-0 rounded-full bg-ink-1 dark:bg-accent" /> : null}
+          <button key={s} onClick={() => { haptic(); setStatus(s) }} className={cn("tactile relative flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-none px-2 text-[13px] font-medium", s === status ? "text-white" : "bg-surface text-ink-2 ring-1 ring-line-subtle")}>
+            {s === status ? <motion.span layoutId="mobile-status" transition={MOTION.springTab} className="absolute inset-0 rounded-none bg-ink-1 dark:bg-accent" /> : null}
             <span className="relative flex items-center gap-1.5">
               <StatusDot color={STATUS_COLOR[s]} />{STATUS_LABEL[s]}
               <span className={cn("font-mono text-[12px] tabular-nums", s === status ? "text-white/70" : "text-ink-3")}>{columns[s]?.length ?? 0}</span>

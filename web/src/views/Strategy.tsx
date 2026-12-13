@@ -22,7 +22,7 @@ export function Strategy() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
         {STATUSES.filter((s) => s !== "arquivado").map((status) => (
-          <div key={status} className="rounded-lg bg-surface p-3 ring-1 ring-line-subtle">
+          <div key={status} className="panel p-3">
             <div className="font-display text-[26px] leading-none font-bold tabular-nums">{overview?.por_status[status] ?? "–"}</div>
             <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-ink-3"><StatusDot color={STATUS_COLOR[status]} />{STATUS_LABEL[status]}</div>
           </div>
@@ -66,7 +66,7 @@ function Pillars() {
   return (
     <section>
       <SectionLabel>Pilares de conteúdo</SectionLabel>
-      <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line-subtle">
+      <div className="overflow-hidden panel">
         {data?.map((pillar) => <PillarRow key={pillar.id} pillar={pillar} />)}
         <form className="flex gap-2 p-3" onSubmit={(e) => { e.preventDefault(); if (name.trim()) save.mutate({ name }, { onSuccess: () => { setName(""); toast.success("Pilar criado") } }) }}>
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Novo pilar" />
@@ -85,7 +85,7 @@ function PillarRow({ pillar }: { pillar: Pillar }) {
   const dirty = draft.name !== pillar.name || draft.description !== pillar.description || draft.color !== pillar.color
   return (
     <div className="flex items-start gap-3 border-b border-line-subtle p-3">
-      <label className="relative mt-1 size-7 shrink-0 cursor-pointer overflow-hidden rounded-full ring-2 ring-surface shadow-sm" style={{ background: draft.color }}>
+      <label className="relative mt-1 size-7 shrink-0 cursor-pointer overflow-hidden rounded-none ring-2 ring-surface shadow-sm" style={{ background: draft.color }}>
         <input type="color" value={draft.color} onChange={(e) => setDraft({ ...draft, color: e.target.value })} className="absolute inset-0 cursor-pointer opacity-0" aria-label="Cor do pilar" />
       </label>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -107,7 +107,7 @@ function Sources() {
   return (
     <section>
       <SectionLabel>Fontes de novidades</SectionLabel>
-      <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line-subtle">
+      <div className="overflow-hidden panel">
         {data?.map((source) => (
           <div key={source.id} className="group flex items-center gap-3 border-b border-line-subtle px-3 py-2.5">
             <span className="grid size-8 shrink-0 place-items-center rounded-sm bg-ai-soft text-ai-text"><Rss className="size-4" /></span>
@@ -159,7 +159,7 @@ function Preferences() {
   return (
     <section>
       <SectionLabel>Preferências</SectionLabel>
-      <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line-subtle">
+      <div className="overflow-hidden panel">
         <div className="flex items-center gap-3 border-b border-line-subtle px-4 py-3"><span className="flex-1 text-[15px]">Tema</span><div className="w-36"><ThemeSwitch /></div></div>
         <div className="flex items-center gap-3 border-b border-line-subtle px-4 py-3"><span className="flex-1 text-[15px]">Reduzir movimento</span><Switch checked={prefs.reducedMotion} onChange={(value) => setPrefs({ reducedMotion: value })} label="Reduzir movimento" /></div>
         <div className="flex items-center gap-3 px-4 py-3">

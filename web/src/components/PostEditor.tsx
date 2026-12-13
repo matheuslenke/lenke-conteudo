@@ -104,7 +104,7 @@ export function PostEditor() {
       title={id ? "Editar post" : "Novo post"}
       description="Editar post"
       width={560}
-      headerActions={post?.created_by === "mcp" ? <span className="hidden items-center gap-1 rounded-full bg-ai-soft px-2 py-0.5 text-[11px] font-semibold text-ai-text sm:inline-flex"><Sparkles className="size-3" />Criado pelo assistente</span> : null}
+      headerActions={post?.created_by === "mcp" ? <span className="hidden items-center gap-1 rounded-none bg-ai-soft px-2 py-0.5 text-[11px] font-semibold text-ai-text sm:inline-flex"><Sparkles className="size-3" />Criado pelo assistente</span> : null}
       footer={<>
         {id ? <Button variant="ghost" className="text-danger" onClick={() => { if (confirm("Excluir este post de vez? Para tirar do quadro, use Arquivado.")) remove.mutate(id, { onSuccess: () => { toast.success("Post excluído"); closeEditor() } }) }}><Trash2 /><span className="max-sm:hidden">Excluir</span></Button> : null}
         <span className="flex-1" />
@@ -159,7 +159,7 @@ export function PostEditor() {
           </Field>
           {draft.source_urls.trim() ? (
             <div className="-mt-3 flex flex-wrap gap-1.5">
-              {draft.source_urls.split(/\s+/).filter(Boolean).map((url) => { let host = url; try { host = new URL(url).hostname.replace(/^www\./, "") } catch { /* texto livre */ } return <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-ai-soft px-2 py-0.5 text-[12px] text-ai-text hover:underline"><ExternalLink className="size-3" />{host}</a> })}
+              {draft.source_urls.split(/\s+/).filter(Boolean).map((url) => { let host = url; try { host = new URL(url).hostname.replace(/^www\./, "") } catch { /* texto livre */ } return <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-none bg-ai-soft px-2 py-0.5 text-[12px] text-ai-text hover:underline"><ExternalLink className="size-3" />{host}</a> })}
             </div>
           ) : null}
           <Field label="Notas" hint="b-roll, referências, edição"><Textarea {...bind("notes")} minRows={2} /></Field>
@@ -211,7 +211,7 @@ function HistoryList({ id }: { id: string }) {
       <ol className="relative ml-1 border-l border-line pl-4">
         {data.map((event, i) => (
           <li key={i} className="relative pb-2.5 text-[13px] last:pb-0">
-            <span className="absolute top-1.5 -left-[21px] size-2 rounded-full ring-2 ring-surface" style={{ background: event.actor === "mcp" ? "var(--ai)" : "var(--ink-4)" }} />
+            <span className="absolute top-1.5 -left-[21px] size-2 rounded-none ring-2 ring-surface" style={{ background: event.actor === "mcp" ? "var(--ai)" : "var(--ink-4)" }} />
             <span className="text-ink-2">{event.kind === "status" && event.detail.de && event.detail.para ? <>{STATUS_LABEL[event.detail.de]} → <strong>{STATUS_LABEL[event.detail.para]}</strong></> : event.kind === "criado" ? "Criado" : event.kind}</span>
             <span className="ml-2 font-mono text-[11px] text-ink-3">{fmtShort(event.created_at)} · {event.actor === "mcp" ? "assistente" : "web"}</span>
           </li>
