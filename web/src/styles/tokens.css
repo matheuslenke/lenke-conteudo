@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Lenke Glass — design system do Conteúdo Lenke
+   Base: Apple Human Interface Guidelines (cores de sistema, materiais, tipografia
+   SF, alvos de 44pt) + glassmorphism (vidro só no "chrome": barras, sidebar,
+   folhas e popovers; o conteúdo fica em superfícies sólidas e legíveis).
+   Orçamento visual 70/20/10: neutros / tinta e estrutura / acento Iris.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Marca ---------- */
+  --iris-50: #f3efff;
+  --iris-100: #e6dcff;
+  --iris-300: #bda6ff;
+  --iris-400: #a78bff;
+  --iris-500: #7c5cff;
+  --iris-600: #6538f0; /* acento principal (6.2:1 sobre branco) */
+  --iris-700: #5225d6;
+  --iris-800: #3f1ba8;
+
+  /* ---------- Cores de sistema (Apple) — só para estado ---------- */
+  --sys-blue: #007aff;
+  --sys-green: #34c759;
+  --sys-orange: #ff9500;
+  --sys-yellow: #ffcc00;
+  --sys-red: #ff3b30;
+  --sys-pink: #ff2d55;
+  --sys-indigo: #5856d6;
+  --sys-teal: #30b0c7;
+  --sys-gray: #8e8e93;
+
+  /* ---------- Fundo e superfícies ---------- */
+  --bg: #f2f2f7;                         /* systemGroupedBackground */
+  --bg-aurora-1: rgb(124 92 255 / .22);  /* manchas de cor atrás do vidro */
+  --bg-aurora-2: rgb(48 176 199 / .16);
+  --bg-aurora-3: rgb(255 45 85 / .10);
+  --surface: #ffffff;                    /* cartões, listas */
+  --surface-2: #f7f7fa;                  /* campos, linhas alternadas */
+  --surface-3: #ececf1;                  /* hover sólido */
+  --surface-sunken: rgb(118 118 128 / .12); /* segmented control, trilhos */
+
+  /* ---------- Materiais (vidro) ---------- */
+  --glass-ultrathin: rgb(255 255 255 / .38);
+  --glass-thin: rgb(255 255 255 / .55);
+  --glass-regular: rgb(255 255 255 / .70);
+  --glass-thick: rgb(255 255 255 / .84);
+  --glass-blur: 24px;
+  --glass-saturate: 180%;
+  --glass-edge: rgb(255 255 255 / .65);  /* realce de 1px no topo do vidro */
+  --glass-stroke: rgb(0 0 0 / .06);
+
+  /* ---------- Tinta (labels Apple) ---------- */
+  --ink-1: #000000e6;     /* label */
+  --ink-2: #3c3c43;       /* secondaryLabel (sólido para contraste AA) */
+  --ink-3: #6b6b73;       /* tertiaryLabel */
+  --ink-4: #a1a1a8;       /* placeholder, desativado */
+  --ink-on-accent: #ffffff;
+
+  /* ---------- Linhas ---------- */
+  --line-subtle: rgb(60 60 67 / .12);
+  --line: rgb(60 60 67 / .20);
+  --line-strong: rgb(60 60 67 / .32);
+
+  /* ---------- Acento e semânticas ---------- */
+  --accent: var(--iris-600);
+  --accent-hover: var(--iris-700);
+  --accent-press: var(--iris-800);
+  --accent-text: var(--iris-600);
+  --accent-soft: rgb(101 56 240 / .10);
+  --accent-ring: rgb(101 56 240 / .38);
+  --ai: #0e9f9a;          /* trilho de IA / automação (assistente via MCP) */
+  --ai-text: #0a7671;
+  --ai-soft: rgb(14 159 154 / .12);
+  --danger: #c4162a;
+  --danger-soft: rgb(255 59 48 / .12);
+  --success-text: #1e7f3b;
+  --warning-text: #9a5b00;
+  --info-text: #0066d6;
+
+  /* ---------- Status do fluxo de conteúdo ---------- */
+  --st-ideia: var(--sys-yellow);
+  --st-roteiro: var(--sys-blue);
+  --st-producao: var(--sys-orange);
+  --st-edicao: var(--sys-pink);
+  --st-agendado: var(--sys-indigo);
+  --st-publicado: var(--sys-green);
+  --st-arquivado: var(--sys-gray);
+
+  /* ---------- Tipografia (SF Pro no Apple, Inter/Segoe/Roboto fora) ---------- */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, "Nunito", var(--font-ui);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Escala dinâmica (Apple Text Styles, em px a 100%) */
+  --t-large-title: 34px;  /* lh 41, bold  */
+  --t-title-1: 28px;      /* lh 34 */
+  --t-title-2: 22px;      /* lh 28 */
+  --t-title-3: 20px;      /* lh 25, semibold */
+  --t-headline: 17px;     /* semibold */
+  --t-body: 17px;
+  --t-callout: 16px;
+  --t-subhead: 15px;
+  --t-footnote: 13px;
+  --t-caption-1: 12px;
+  --t-caption-2: 11px;
+  --tracking-tight: -0.022em;
+  --tracking-display: -0.026em;
+
+  /* ---------- Geometria concêntrica ---------- */
+  --r-xs: 6px;    /* chips de código, kbd */
+  --r-sm: 8px;    /* botões de ícone */
+  --r-md: 12px;   /* campos, linhas */
+  --r-lg: 16px;   /* cartões */
+  --r-xl: 22px;   /* folhas, modais, popovers */
+  --r-2xl: 28px;  /* hero, login */
+  --r-pill: 999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --touch: 44px;          /* alvo mínimo (HIG) */
+  --bar-h: 56px;          /* linha-datum: sidebar, top bar, inspetor */
+  --tabbar-h: 54px;
+  --sidebar-w: 248px;
+
+  /* ---------- Sombras (suaves; a borda faz a elevação) ---------- */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .05);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .04), 0 2px 8px rgb(0 0 0 / .05);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / .05), 0 10px 30px rgb(0 0 0 / .08);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / .10), 0 30px 80px rgb(0 0 0 / .14);
+  --shadow-accent: 0 6px 20px rgb(101 56 240 / .28);
+
+  /* ---------- Movimento: duas velocidades ----------
+     Molas (objetos táteis): geradas de stiffness/damping/mass, iguais ao Framer Motion.
+     Ease suave (layout e navegação): quíntica [0.22, 1, 0.36, 1] em 150–220ms. */
+  --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --ease-elastic: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 150ms;
+  --dur-view: 180ms;
+  --dur-drawer: 200ms;
+  /* springPop: stiffness 420, damping 22, mass .75 */
+  --spring-pop: linear(0, 0.001, 0.045, 0.141, 0.268, 0.406, 0.543, 0.671, 0.782, 0.875, 0.949, 1.004, 1.042, 1.066, 1.078, 1.081, 1.078, 1.07, 1.06, 1.049, 1.038, 1.027, 1.018, 1.011, 1.004, 1, 0.997, 0.995, 0.994, 0.993, 0.994, 0.994, 0.995, 0.996, 0.997, 0.998, 0.998, 0.999, 1, 1, 1, 1, 1.001, 1);
+  --spring-pop-ms: 500ms;
+  /* springTab: stiffness 460, damping 36 */
+  --spring-tab: linear(0, 0, 0.031, 0.097, 0.183, 0.278, 0.375, 0.469, 0.556, 0.635, 0.705, 0.765, 0.817, 0.859, 0.894, 0.923, 0.945, 0.963, 0.976, 0.986, 0.994, 0.999, 1.003, 1.005, 1.006, 1.007, 1.007, 1.006, 1.006, 1.005, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1.001, 1.001, 1, 1, 1, 1, 1);
+  --spring-tab-ms: 460ms;
+  /* springDrawer: stiffness 360, damping 32 */
+  --spring-drawer: linear(0, 0, 0.033, 0.103, 0.193, 0.293, 0.394, 0.491, 0.58, 0.659, 0.728, 0.787, 0.836, 0.877, 0.909, 0.935, 0.956, 0.971, 0.983, 0.991, 0.997, 1.001, 1.004, 1.005, 1.006, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.003, 1.002, 1.002, 1.001, 1.001, 1.001, 1.001, 1, 1, 1, 1);
+  --spring-drawer-ms: 520ms;
+  /* springDrop: stiffness 380, damping 16, mass .85 (emblemas, estados vazios) */
+  --spring-drop: linear(0, 0, 0.09, 0.286, 0.525, 0.759, 0.955, 1.095, 1.177, 1.207, 1.197, 1.161, 1.112, 1.062, 1.019, 0.987, 0.967, 0.958, 0.958, 0.964, 0.974, 0.984, 0.994, 1.001, 1.006, 1.009, 1.009, 1.008, 1.006, 1.004, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.999, 0.999, 1, 1, 1, 1, 1);
+  --spring-drop-ms: 800ms;
+}
+
+/* ---------- Tema escuro ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --bg-aurora-1: rgb(124 92 255 / .30);
+  --bg-aurora-2: rgb(48 176 199 / .16);
+  --bg-aurora-3: rgb(255 45 85 / .10);
+  --surface: #1c1c1e;          /* secondarySystemBackground */
+  --surface-2: #232327;
+  --surface-3: #2c2c2e;
+  --surface-sunken: rgb(118 118 128 / .24);
+
+  --glass-ultrathin: rgb(28 28 32 / .35);
+  --glass-thin: rgb(28 28 32 / .52);
+  --glass-regular: rgb(24 24 28 / .68);
+  --glass-thick: rgb(22 22 26 / .84);
+  --glass-edge: rgb(255 255 255 / .09);
+  --glass-stroke: rgb(255 255 255 / .07);
+
+  --ink-1: #ffffff;
+  --ink-2: #ebebf5;
+  --ink-3: #98989f;
+  --ink-4: #636369;
+
+  --line-subtle: rgb(255 255 255 / .07);
+  --line: rgb(255 255 255 / .12);
+  --line-strong: rgb(255 255 255 / .22);
+
+  --accent: #7c5cff;
+  --accent-hover: #8f72ff;
+  --accent-press: #6538f0;
+  --accent-text: var(--iris-400); /* 6.3:1 sobre #1c1c1e */
+  --accent-soft: rgb(167 139 255 / .16);
+  --accent-ring: rgb(167 139 255 / .5);
+  --ai: #3dd6cf;
+  --ai-text: #3dd6cf;
+  --ai-soft: rgb(61 214 207 / .14);
+  --danger: #ff6b61;
+  --danger-soft: rgb(255 69 58 / .16);
+  --success-text: #30d158;
+  --warning-text: #ffb340;
+  --info-text: #409cff;
+
+  --sys-blue: #0a84ff; --sys-green: #30d158; --sys-orange: #ff9f0a; --sys-yellow: #ffd60a;
+  --sys-red: #ff453a; --sys-pink: #ff375f; --sys-indigo: #5e5ce6; --sys-teal: #40c8e0; --sys-gray: #98989d;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 2px 8px rgb(0 0 0 / .25);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / .35), 0 12px 32px rgb(0 0 0 / .35);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / .45), 0 30px 80px rgb(0 0 0 / .5);
+  --shadow-accent: 0 6px 22px rgb(124 92 255 / .35);
+}
+
+/* ---------- Movimento reduzido (sistema ou preferência do app) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) { --dur-fast: 1ms; --dur-view: 1ms; --dur-drawer: 1ms; --spring-pop-ms: 1ms; --spring-tab-ms: 1ms; --spring-drawer-ms: 1ms; --spring-drop-ms: 1ms; }
+}
+:root[data-motion="reduced"] { --dur-fast: 1ms; --dur-view: 1ms; --dur-drawer: 1ms; --spring-pop-ms: 1ms; --spring-tab-ms: 1ms; --spring-drawer-ms: 1ms; --spring-drop-ms: 1ms; }
+
+/* Sem suporte a backdrop-filter: vidro vira superfície quase opaca. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-ultrathin: var(--surface); --glass-thin: var(--surface); --glass-regular: var(--surface); --glass-thick: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-ultrathin: var(--surface); --glass-thin: var(--surface); --glass-regular: var(--surface); --glass-thick: var(--surface); --glass-blur: 0px; }
+}

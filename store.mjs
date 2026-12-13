@@ -113,7 +113,9 @@ export function createStore(databaseUrl) {
 
   // ---------- posts ----------
 
-  const POST_SELECT = `select p.*, pl.name as pillar_name, pl.color as pillar_color from posts p left join pillars pl on pl.id = p.pillar_id`
+  const POST_SELECT = `select p.*, pl.name as pillar_name, pl.color as pillar_color,
+      (select actor from post_events where post_id = p.id and kind = 'criado' order by created_at limit 1) as created_by
+    from posts p left join pillars pl on pl.id = p.pillar_id`
 
   async function getPost(id, db = pool) {
     const { rows } = await db.query(`${POST_SELECT} where p.id::text = $1`, [String(id)])

@@ -165,18 +165,34 @@ export function createAuth({ pool, publicUrl, ownerEmail, passwordHash, sessionS
   }
 
   function page(title, inner) {
-    return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${escapeHtml(title)}</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Conteúdo">
 <style>
-  :root{color-scheme:light dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:Canvas;color:CanvasText}
-  main{width:min(380px,calc(100% - 32px));padding:28px;border:1px solid color-mix(in srgb,CanvasText 15%,transparent);border-radius:14px}
-  h1{font-size:1.25rem;margin:0 0 6px}p{margin:0 0 18px;line-height:1.45;opacity:.85;font-size:.94rem}
-  label{display:block;font-size:.85rem;margin:12px 0 4px}input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid color-mix(in srgb,CanvasText 25%,transparent);font:inherit;background:Canvas;color:CanvasText}
-  button{margin-top:18px;width:100%;padding:11px;border:0;border-radius:8px;background:#7c3aed;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-  .err{color:#dc2626;font-size:.9rem;margin:0 0 12px}ul{margin:0 0 16px;padding-left:18px;font-size:.88rem;line-height:1.5;opacity:.85}
-  small{display:block;margin-top:14px;opacity:.6;font-size:.78rem;word-break:break-all}
-</style></head><body><main>${inner}</main></body></html>`
+  :root{color-scheme:light dark;--bg:#f2f2f7;--glass:rgb(255 255 255/.72);--edge:rgb(255 255 255/.7);--stroke:rgb(0 0 0/.06);--ink:#000000e6;--ink2:#3c3c43;--ink3:#6b6b73;--field:#fff;--line:rgb(60 60 67/.2);--accent:#6538f0;--accent-h:#5225d6;--danger:#c4162a;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b0b10;--glass:rgb(24 24 28/.66);--edge:rgb(255 255 255/.09);--stroke:rgb(255 255 255/.07);--ink:#fff;--ink2:#ebebf5;--ink3:#98989f;--field:#1c1c1e;--line:rgb(255 255 255/.14);--accent:#7c5cff;--accent-h:#8f72ff;--danger:#ff6b61}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;background:radial-gradient(40vmax 40vmax at 15% 10%,rgb(124 92 255/.32),transparent 60%),radial-gradient(36vmax 36vmax at 90% 25%,rgb(48 176 199/.22),transparent 62%),radial-gradient(42vmax 42vmax at 55% 105%,rgb(255 45 85/.14),transparent 60%)}
+  main{width:min(400px,100%);padding:32px 28px 28px;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--stroke),0 30px 80px rgb(0 0 0/.18);animation:in .5s linear(0,.045,.268,.543,.782,.949,1.042,1.078,1.078,1.049,1.018,1,.994,.995,.998,1)}
+  @keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+  @media (prefers-reduced-motion:reduce){main{animation:none}}
+  .mark{width:56px;height:56px;border-radius:28%;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,#9a7dff,#6538f0 55%,#3f1ba8);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 10px 26px rgb(101 56 240/.4)}
+  h1{font-size:28px;line-height:1.1;letter-spacing:-.026em;font-weight:800;margin:0 0 6px}
+  p{margin:0 0 20px;line-height:1.45;color:var(--ink3);font-size:15px}
+  label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:14px 0 6px}
+  input{width:100%;height:46px;padding:0 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:16px;background:var(--field);color:var(--ink);outline:none;transition:box-shadow .15s}
+  input:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+  button{margin-top:22px;width:100%;height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgb(101 56 240/.3);transition:transform .45s linear(0,.045,.268,.543,.782,.949,1.042,1.078,1.049,1.018,1,.995,1),background .15s}
+  button:hover{background:var(--accent-h)}button:active{transform:scale(.97);transition-duration:.09s}
+  .err{color:var(--danger);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:rgb(255 59 48/.1)}
+  ul{margin:0 0 6px;padding:12px 14px 12px 30px;font-size:14px;line-height:1.55;color:var(--ink2);border-radius:14px;background:rgb(14 159 154/.1)}
+  small{display:block;margin-top:16px;color:var(--ink3);font-size:12px;word-break:break-all;text-align:center}
+  strong{color:var(--ink)}
+</style></head><body><main><div class="mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></div>${inner}</main></body></html>`
   }
 
   function loginFields(email) {
@@ -200,7 +216,7 @@ ${loginFields(email)}
   }
 
   function loginPage(error = "", email = "", next = "/") {
-    return page("Entrar — Conteúdo Lenke", `<h1>Conteúdo Lenke</h1><p>Planejamento de Instagram e LinkedIn.</p>
+    return page("Entrar — Conteúdo Lenke", `<h1>Conteúdo Lenke</h1><p>Planejamento de conteúdo do @lenke.ai e do LinkedIn.</p>
 ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
 <form method="post" action="/login"><input type="hidden" name="next" value="${escapeHtml(next)}">${loginFields(email)}<button type="submit">Entrar</button></form>`)
   }
@@ -300,7 +316,7 @@ ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
   const html = (res, status, body, extra = {}) =>
     res.writeHead(status, {
       "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*",
       "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...extra,
     }).end(body)
 

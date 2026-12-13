@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Tokens semânticos → utilitários do Tailwind (bg-surface, text-ink-2, border-line…). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-sunken: var(--surface-sunken);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line-subtle: var(--line-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-press: var(--accent-press);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ai: var(--ai);
+  --color-ai-text: var(--ai-text);
+  --color-ai-soft: var(--ai-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success-text);
+  --color-warning: var(--warning-text);
+  --color-info: var(--info-text);
+  --color-sys-blue: var(--sys-blue);
+  --color-sys-green: var(--sys-green);
+  --color-sys-orange: var(--sys-orange);
+  --color-sys-yellow: var(--sys-yellow);
+  --color-sys-red: var(--sys-red);
+  --color-sys-pink: var(--sys-pink);
+  --color-sys-indigo: var(--sys-indigo);
+  --color-sys-gray: var(--sys-gray);
+
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-rounded: var(--font-rounded);
+  --font-mono: var(--font-mono);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-accent: var(--shadow-accent);
+
+  --ease-smooth: var(--ease-smooth);
+  --ease-spring-pop: var(--spring-pop);
+  --ease-spring-tab: var(--spring-tab);
+}
+
+/* ---------- Materiais de vidro ---------- */
+@utility glass {
+  background: var(--glass-regular);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
+}
+@utility glass-thin {
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
+}
+@utility glass-thick {
+  background: var(--glass-thick);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.4)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke);
+}
+
+/* Movimento tátil: escala ao pressionar com mola (todas as superfícies tocáveis). */
+@utility tactile {
+  transition: transform var(--spring-pop-ms) var(--spring-pop), background-color var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out;
+  &:active:not(:disabled) { transform: scale(.97); transition-duration: 90ms; transition-timing-function: ease-out; }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ---------- Base ---------- */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink-1);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+  /* Aurora: manchas de cor fixas que dão profundidade ao vidro. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20vmax;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40vmax 40vmax at 12% 8%, var(--bg-aurora-1), transparent 60%),
+      radial-gradient(36vmax 36vmax at 92% 20%, var(--bg-aurora-2), transparent 62%),
+      radial-gradient(42vmax 42vmax at 60% 105%, var(--bg-aurora-3), transparent 60%);
+  }
+  ::selection { background: var(--accent-soft); }
+  :focus-visible { outline: 3px solid var(--accent-ring); outline-offset: 2px; border-radius: 8px; }
+  button, [role="button"] { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  input, textarea, select { font: inherit; color: inherit; }
+  /* Evita zoom do iOS ao focar campos (fonte ≥ 16px no toque). */
+  @media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+
+/* Sonner (toasts) com o material de vidro. */
+[data-sonner-toaster] [data-sonner-toast] {
+  background: var(--glass-thick) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  color: var(--ink-1) !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-stroke), var(--shadow-lg) !important;
+  border-radius: var(--r-lg) !important;
+  font-family: var(--font-ui) !important;
+}
+[data-sonner-toast] [data-description] { color: var(--ink-3) !important; }
+
+/* Vaul: alça e conteúdo da folha. */
+[data-vaul-drawer] { touch-action: none; }
+
+/* Entrada de popovers/menus com springPop (Radix anima pelo data-state). */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.94) translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-sunken) 25%, color-mix(in srgb, var(--surface-sunken) 50%, transparent) 50%, var(--surface-sunken) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--r-md);
+}

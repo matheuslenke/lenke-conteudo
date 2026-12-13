@@ -1,5 +1,5 @@
 // Conteúdo Lenke: app web (quadro, calendário, novidades) + API JSON + servidor MCP remoto.
-import { readFile } from "node:fs/promises"
+import { readFile, stat } from "node:fs/promises"
 import http from "node:http"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -158,27 +158,31 @@ async function handleApi(req, res, url) {
   }
 }
 
-// ---------- arquivos estáticos ----------
+// ---------- arquivos estáticos (build do Vite em web/dist) ----------
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" }
+const DIST = path.join(ROOT, "web", "dist")
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".json": "application/json", ".woff2": "font/woff2" }
+const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 
-async function serveStatic(res, pathname) {
-  const file = pathname === "/" ? "index.html" : pathname.slice(1)
-  const full = path.join(ROOT, "public", path.normalize(file))
-  if (!full.startsWith(path.join(ROOT, "public") + path.sep)) throw new HttpError(404, "Não encontrado")
-  try {
-    const body = await readFile(full)
-    res.writeHead(200, {
-      "Content-Type": TYPES[path.extname(full)] ?? "application/octet-stream",
-      "Cache-Control": "no-cache",
-      "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
-    }).end(body)
-  } catch {
-    // SPA: rotas desconhecidas sem extensão caem no index.
-    if (!path.extname(file)) return serveStatic(res, "/")
-    throw new HttpError(404, "Não encontrado")
-  }
+/** Devolve o caminho de um arquivo do build, ou null. */
+async function distFile(pathname) {
+  const full = path.join(DIST, path.normalize(decodeURIComponent(pathname)))
+  if (!full.startsWith(DIST + path.sep)) return null
+  try { return (await stat(full)).isFile() ? full : null } catch { return null }
+}
+
+async function sendFile(res, full) {
+  const name = path.basename(full)
+  // Assets com hash no nome podem ficar em cache para sempre; o resto sempre revalida.
+  const cache = full.includes(`${path.sep}assets${path.sep}`) ? "public, max-age=31536000, immutable" : "no-cache"
+  res.writeHead(200, {
+    "Content-Type": TYPES[path.extname(full)] ?? "application/octet-stream",
+    "Cache-Control": cache,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin",
+    ...(name === "index.html" ? { "Content-Security-Policy": CSP } : {}),
+    ...(name === "sw.js" ? { "Service-Worker-Allowed": "/" } : {}),
+  }).end(await readFile(full))
 }
 
 // ---------- servidor ----------
@@ -189,15 +193,21 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/health") return sendJson(res, 200, { ok: true })
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") return await handleMcp(req, res)
     if (await auth.handle(req, res, url, readBody)) return
+    if (url.pathname.startsWith("/api/")) {
+      if (!auth.hasSession(req)) return sendJson(res, 401, { error: "Faça login" })
+      return sendJson(res, 200, await handleApi(req, res, url))
+    }
+    if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Método não permitido")
+    // Arquivos do build (JS, CSS, ícones, manifest, service worker) não têm dados: são públicos.
+    const file = url.pathname !== "/" && url.pathname !== "/index.html" ? await distFile(url.pathname) : null
+    if (file) return await sendFile(res, file)
+    if (path.extname(url.pathname)) throw new HttpError(404, "Não encontrado")
+    // Navegação: o app exige sessão.
     if (!auth.hasSession(req)) {
-      if (url.pathname.startsWith("/api/")) return sendJson(res, 401, { error: "Faça login" })
-      if (["/manifest.webmanifest", "/icon.svg"].includes(url.pathname)) return await serveStatic(res, url.pathname)
-      res.writeHead(303, { Location: `/login?next=${encodeURIComponent(url.pathname)}` }).end()
+      res.writeHead(303, { Location: `/login?next=${encodeURIComponent(url.pathname + url.search)}` }).end()
       return
     }
-    if (url.pathname.startsWith("/api/")) return sendJson(res, 200, await handleApi(req, res, url))
-    if (req.method !== "GET") throw new HttpError(405, "Método não permitido")
-    await serveStatic(res, url.pathname)
+    await sendFile(res, path.join(DIST, "index.html"))
   } catch (error) {
     const status = error instanceof HttpError ? error.status : error instanceof UserError ? 400 : 500
     if (status === 500) console.error(`${req.method} ${url.pathname} failed:`, error)

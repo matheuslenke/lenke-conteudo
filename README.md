@@ -5,7 +5,9 @@ Planejamento de conteúdo do Lenke, tech lead de IA: Instagram **@lenke.ai** e *
 o Muse (Meta), o Claude, o ChatGPT e outros assistentes criem posts, mudem status, reorganizem o quadro e
 tragam novidades de IA com olhar crítico.
 
-- Node 22, sem build: `server.mjs` (HTTP + API + MCP), `store.mjs` (dados), `feeds.mjs` (RSS/Atom e leitura de páginas), `auth.mjs` (login e OAuth), `mcp/tools.mjs` (ferramentas), `public/` (app web em JS puro).
+- Servidor Node 22: `server.mjs` (HTTP + API + MCP), `store.mjs` (dados), `feeds.mjs` (RSS/Atom e leitura de páginas), `auth.mjs` (login e OAuth), `mcp/tools.mjs` (ferramentas).
+- App web em `web/`: React 19 + TypeScript + Vite, Tailwind v4, Motion, Radix UI, CVA, Lucide, dnd-kit (arrastar com mouse e toque), Vaul (folhas do celular), cmdk (⌘K), Sonner (toasts), TanStack Query e vite-plugin-pwa. O servidor entrega o build (`web/dist`).
+- Design system **Lenke Glass** (Apple HIG + glassmorphism): tokens em `web/src/styles/tokens.css`, página viva em `#/design` dentro do app.
 - Postgres 17. As migrações em `migrations/` rodam sozinhas na subida.
 - Um único dono: login com `OWNER_EMAIL` e a senha do hash `OWNER_PASSWORD_HASH` (bcrypt), no app web e na tela de autorização do MCP.
 
@@ -13,10 +15,14 @@ tragam novidades de IA com olhar crítico.
 
 | Aba | O que faz |
 | --- | --- |
-| Quadro | Kanban: ideia → roteiro → produção → edição → agendado → publicado (e arquivado). Arraste para mudar de status ou de ordem. Tecla `n` cria um post. |
+| Quadro | Kanban: ideia → roteiro → produção → edição → agendado → publicado (e arquivado). Arraste para mudar de status ou de ordem. No celular, uma coluna por vez; segure o cartão para reordenar e use ⋯ para mover. |
 | Calendário | Mês com os agendados e publicados. Arraste um post "sem data" ou de outro dia para agendar. |
 | Novidades | Itens coletados dos feeds a cada 2 horas. "Virar ideia" cria um post com a fonte; salvar e descartar filtram a lista. |
 | Estratégia | Números do quadro, **perfil editorial** (voz, público, estrutura de reel, que o assistente lê antes de criar), pilares e fontes. |
+
+Atalhos: `⌘K`/`Ctrl+K` abre a busca de comandos, `N` cria um post, `1`–`4` trocam de aba, `⌘↵` salva o editor.
+
+**PWA:** instalável (Chrome/Edge/Android pelo botão em Estratégia; no iPhone, Compartilhar → Adicionar à Tela de Início), funciona offline com a última versão dos dados, avisa quando há versão nova e tem atalhos (Novo post, Novidades, Calendário).
 
 Cada post tem gancho, ângulo crítico, roteiro, legenda, CTA, hashtags, fontes, notas, URL publicada e métricas.
 
@@ -56,6 +62,8 @@ então o caminho é: o assistente busca no X/web por conta própria, e perfis ou
 acompanhar sempre entram como feed RSS gerado por um serviço como rss.app (`adicionar_fonte` com `tipo: "x"`).
 
 ## Rodar localmente
+
+Servidor na porta 18090 (abaixo) e, em outro terminal, `cd web && npm ci && npm run dev` (Vite em :5173 com proxy para a API).
 
 ```bash
 docker run -d --name lc-db -e POSTGRES_PASSWORD=test -e POSTGRES_USER=conteudo -e POSTGRES_DB=conteudo -p 127.0.0.1:55499:5432 postgres:17-alpine
