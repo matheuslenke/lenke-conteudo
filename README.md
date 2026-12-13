@@ -70,6 +70,12 @@ Variáveis: `DATABASE_URL`, `PUBLIC_URL`, `OWNER_EMAIL`, `OWNER_PASSWORD_HASH`, 
 
 ## Deploy (Dokploy)
 
-Projeto "Conteúdo Lenke" no Dokploy, compose bruto (`docker-compose.yml`) com a imagem local
-`lenke-conteudo:latest` e um Postgres próprio. `./deploy.sh` constrói a imagem e dispara o deploy.
-No ambiente do Dokploy, escape cada `$` do hash bcrypt como `$$`.
+Em produção desde 2026-12-13 em https://conteudo.prontera.tech. Projeto "Conteúdo Lenke" no Dokploy,
+compose `conteudo` (appName `lenke-conteudo-ropo0e`, composeId `rPOpxlNub0DE_3iXQ-Qq-`), compose bruto
+(`docker-compose.yml`) com a imagem local `lenke-conteudo:latest` e um Postgres próprio (volume `db-data`).
+
+- Atualizar: `./deploy.sh` constrói a imagem e dispara o deploy. O compose guardado no Dokploy é uma cópia:
+  se mudar `docker-compose.yml`, atualize-o também no Dokploy.
+- Variáveis no Dokploy: o hash bcrypt fica entre aspas simples (`OWNER_PASSWORD_HASH='$2b$...'`) para o `$` não ser interpretado.
+- Trocar a senha: gere um hash novo com bcryptjs e troque `OWNER_PASSWORD_HASH` no Dokploy, depois redeploy.
+- Backups: incluído em `/home/dev/db-backup/projects.conf` como `conteudo-lenke` (2x por dia, Google Drive).
