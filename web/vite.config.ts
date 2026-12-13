@@ -50,7 +50,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         navigateFallback: "/index.html",
         // Rotas do servidor nunca caem no app em cache.
-        navigateFallbackDenylist: [/^\/(api|login|logout|mcp|oauth|\.well-known|health)/],
+        navigateFallbackDenylist: [/^\/(api|login|logout|mcp|oauth|\.well-known|health|design-system)/],
         runtimeCaching: [
           {
             // Leitura da API: rede primeiro, cache como reserva offline.

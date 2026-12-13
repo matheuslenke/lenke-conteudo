@@ -14,6 +14,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY *.mjs ./
 COPY mcp ./mcp
 COPY migrations ./migrations
+COPY docs ./docs
 COPY --from=web /web/dist ./web/dist
 ENV NODE_ENV=production PORT=8080
 USER node

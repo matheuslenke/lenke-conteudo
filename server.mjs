@@ -198,6 +198,18 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, await handleApi(req, res, url))
     }
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Método não permitido")
+    // Design system da marca: página aberta, sem login, para mandar a quem vai avaliar.
+    if (url.pathname === "/design-system" || url.pathname === "/design-system/") {
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-cache",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+        "X-Robots-Tag": "noindex",
+        "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      }).end(await readFile(path.join(ROOT, "docs", "design-system-lenke.html")))
+      return
+    }
     // Arquivos do build (JS, CSS, ícones, manifest, service worker e a casca index.html) não têm
     // dados: são públicos. O service worker precisa baixar /index.html para instalar.
     const file = url.pathname !== "/" ? await distFile(url.pathname) : null
