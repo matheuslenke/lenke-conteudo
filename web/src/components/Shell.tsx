@@ -1,4 +1,4 @@
-import { ArrowUpRight, Film, LogOut, Monitor, Moon, Palette, Plus, Search, Sun, WifiOff } from "lucide-react"
+import { ArrowUpRight, Download, Film, LogOut, Monitor, Moon, Palette, Plus, Search, Sun, WifiOff } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useState, type ReactNode } from "react"
 
@@ -7,6 +7,7 @@ import { useHashRoute, useIsMobile, useOnline, type View } from "@/lib/hooks"
 import { MOTION } from "@/lib/motion"
 import { setPrefs, usePrefs } from "@/lib/prefs"
 import { useApp } from "@/lib/store"
+import { applyUpdate, useUpdate } from "@/lib/update"
 import { cn, haptic } from "@/lib/utils"
 
 import { Duck } from "./Duck"
@@ -97,9 +98,17 @@ function Sidebar({ view }: { view: View }) {
           <a href="#/design" className={cn("tactile flex h-8 flex-1 items-center gap-2 px-2.5 text-[13px] text-ink-2 hover:bg-sunken/60", view === "design" && "bg-sunken text-ink-1 shadow-[inset_3px_0_0_var(--amarelo)]")}><Palette className="size-4 text-ink-3" /> Design system</a>
           <Tooltip label="Sair"><a href="/logout" className="tactile grid size-8 place-items-center text-ink-3 hover:bg-sunken/60 hover:text-ink-1" aria-label="Sair"><LogOut className="size-4" /></a></Tooltip>
         </div>
+        <VersionLine />
       </div>
     </aside>
   )
+}
+
+/** Versão em uso; quando sai outra, vira o botão de atualizar (fica mesmo se o aviso for dispensado). */
+function VersionLine() {
+  const { ready, applying } = useUpdate()
+  if (ready) return <Button variant="tinted" size="sm" disabled={applying} onClick={applyUpdate}><Download /> Atualização disponível</Button>
+  return <div className="px-2.5 font-mono text-[10.5px] text-ink-3" title="Versão do app">{__APP_VERSION__}</div>
 }
 
 function TopBar({ view, actions }: { view: View; actions?: ReactNode }) {

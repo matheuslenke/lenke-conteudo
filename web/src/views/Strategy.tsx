@@ -1,16 +1,17 @@
-import { Check, Copy, Download, Plus, Rss, Share, SquarePlus, Trash2 } from "lucide-react"
+import { Check, Copy, Download, Plus, RefreshCw, Rss, Share, SquarePlus, Trash2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 import { ThemeSwitch } from "@/components/Shell"
 import { Button } from "@/components/ui/button"
-import { Field, Input, Textarea } from "@/components/ui/input"
+import { Input, Textarea } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { SectionLabel, Spinner, StatusDot, Switch } from "@/components/ui/misc"
 import { useDeletePillar, useOverview, usePillars, useProfile, useSaveProfile, useSavePillar, useSourceActions, useSources } from "@/lib/api"
 import { useInstall } from "@/lib/hooks"
 import { setPrefs, usePrefs } from "@/lib/prefs"
 import { STATUSES, STATUS_COLOR, STATUS_LABEL, type Pillar } from "@/lib/types"
+import { applyUpdate, checkForUpdate, hasUpdate, useUpdate } from "@/lib/update"
 import { cn, fmtRelative } from "@/lib/utils"
 
 const card = "rounded-xl bg-surface p-4 shadow-xs ring-1 ring-line-subtle md:p-5"
@@ -166,8 +167,32 @@ function Preferences() {
           <span className="flex-1"><span className="block text-[15px]">App instalado</span><span className="block text-[12px] text-ink-3">{standalone ? "Você está usando o app." : ios ? <>No Safari, toque em <Share className="inline size-3.5" /> e depois em “Adicionar à Tela de Início” <SquarePlus className="inline size-3.5" />.</> : canPrompt ? "Instale para abrir em tela cheia e usar offline." : "Abra no Chrome, Edge ou Safari para instalar."}</span></span>
           {canPrompt && !standalone ? <Button variant="primary" size="sm" onClick={() => install()}><Download /> Instalar</Button> : standalone ? <Badge tone="success"><Check /> Instalado</Badge> : null}
         </div>
+        <VersionRow />
       </div>
-      <Field label="Versão" className="mt-3 px-1"><span className="font-mono text-[12px] text-ink-3">{__APP_VERSION__}</span></Field>
     </section>
+  )
+}
+
+function VersionRow() {
+  const { ready, latest, applying } = useUpdate()
+  const [checking, setChecking] = useState(false)
+  const check = async () => {
+    setChecking(true)
+    const reached = await checkForUpdate()
+    setChecking(false)
+    if (!reached) toast.error("Não deu para procurar atualização agora.")
+    else if (hasUpdate()) toast("Baixando a versão nova…")
+    else toast.success("Você está na versão mais recente.")
+  }
+  return (
+    <div className="flex items-center gap-3 border-t border-line-subtle px-4 py-3">
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px]">Versão</span>
+        <span className="block font-mono text-[12px] text-ink-3">{__APP_VERSION__}</span>
+        {ready ? <span className="block text-[12px] text-duck-text">Atualização disponível{latest ? <>: <span className="font-mono">{latest}</span></> : null}</span> : null}
+      </span>
+      {ready ? <Button variant="primary" size="sm" disabled={applying} onClick={applyUpdate}>{applying ? <Spinner /> : <Download />} Atualizar</Button>
+        : <Button size="sm" disabled={checking} onClick={check}>{checking ? <Spinner /> : <RefreshCw />} Procurar</Button>}
+    </div>
   )
 }
