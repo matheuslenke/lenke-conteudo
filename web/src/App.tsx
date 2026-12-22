@@ -8,6 +8,7 @@ import { useRegisterSW } from "virtual:pwa-register/react"
 import { CommandPalette } from "@/components/CommandPalette"
 import { PostEditor } from "@/components/PostEditor"
 import { Shell } from "@/components/Shell"
+import { Teleprompter } from "@/components/Teleprompter"
 import { queryClient } from "@/lib/api"
 import { useHashRoute, useIsMobile } from "@/lib/hooks"
 import { viewTransition, viewVariants } from "@/lib/motion"
@@ -30,6 +31,7 @@ export function App() {
           <AppProvider>
             <Routes />
             <PostEditor />
+            <Teleprompter />
             <CommandPalette />
             <UpdatePrompt />
             <ToasterResponsive theme={theme} />

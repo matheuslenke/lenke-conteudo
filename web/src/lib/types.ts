@@ -87,5 +87,7 @@ export interface PostEvent { kind: string; detail: { de?: Status; para?: Status 
 export const STATUS_LABEL: Record<Status, string> = { ideia: "Ideia", roteiro: "Roteiro", producao: "Produção", edicao: "Edição", agendado: "Agendado", publicado: "Publicado", arquivado: "Arquivado" }
 export const PLATFORM_LABEL: Record<Platform, string> = { instagram: "Instagram", linkedin: "LinkedIn", ambos: "IG + LinkedIn" }
 export const FORMAT_LABEL: Record<Format, string> = { reel: "Reel", carrossel: "Carrossel", post: "Post", story: "Story", artigo: "Artigo", texto: "Texto", video: "Vídeo" }
+/** Formatos falados para a câmera: o roteiro abre no teleprompter. */
+export const SPOKEN_FORMATS: readonly Format[] = ["reel", "video", "story"]
 export const METRIC_LABEL: Record<MetricKey, string> = { visualizacoes: "Visualizações", alcance: "Alcance", curtidas: "Curtidas", comentarios: "Comentários", salvamentos: "Salvamentos", compartilhamentos: "Compartilhamentos", novos_seguidores: "Novos seguidores" }
 export const STATUS_COLOR: Record<Status, string> = { ideia: "var(--st-ideia)", roteiro: "var(--st-roteiro)", producao: "var(--st-producao)", edicao: "var(--st-edicao)", agendado: "var(--st-agendado)", publicado: "var(--st-publicado)", arquivado: "var(--st-arquivado)" }

@@ -4,6 +4,7 @@ import type { Platform, Post } from "./types"
 
 export interface Filters { text: string; platform: Platform | ""; pillar: string }
 export type EditorTarget = { id: string | null; defaults?: Partial<Post> } | null
+export type PrompterTarget = { title: string; script: string } | null
 
 interface AppState {
   filters: Filters
@@ -11,6 +12,10 @@ interface AppState {
   editor: EditorTarget
   openEditor: (id: string | null, defaults?: Partial<Post>) => void
   closeEditor: () => void
+  /** Roteiro aberto no teleprompter (o do rascunho, se veio do editor). */
+  prompter: PrompterTarget
+  openPrompter: (target: NonNullable<PrompterTarget>) => void
+  closePrompter: () => void
   commandOpen: boolean
   setCommandOpen: (open: boolean) => void
 }
@@ -20,6 +25,7 @@ const Ctx = createContext<AppState | null>(null)
 export function AppProvider({ children }: { children: ReactNode }) {
   const [filters, setFiltersState] = useState<Filters>({ text: "", platform: "", pillar: "" })
   const [editor, setEditor] = useState<EditorTarget>(null)
+  const [prompter, setPrompter] = useState<PrompterTarget>(null)
   const [commandOpen, setCommandOpen] = useState(false)
   const value = useMemo<AppState>(() => ({
     filters,
@@ -27,9 +33,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     editor,
     openEditor: (id, defaults) => setEditor({ id, defaults }),
     closeEditor: () => setEditor(null),
+    prompter,
+    openPrompter: setPrompter,
+    closePrompter: () => setPrompter(null),
     commandOpen,
     setCommandOpen,
-  }), [filters, editor, commandOpen])
+  }), [filters, editor, prompter, commandOpen])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 

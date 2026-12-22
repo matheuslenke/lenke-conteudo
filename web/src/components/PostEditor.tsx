@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardCopy, Download, ExternalLink, Film, Heart, History, Image as ImageIcon, Maximize2, MessageCircle, Send, Sparkles, Trash2, Upload, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardCopy, Download, ExternalLink, Film, Heart, History, Image as ImageIcon, Maximize2, MessageCircle, ScrollText, Send, Sparkles, Trash2, Upload, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { useDeletePost, useDeletePostMedia, usePillars, usePost, usePostHistory, useReorderPostMedia, useSavePost, useUploadPostMedia } from "@/lib/api"
 import { MOTION } from "@/lib/motion"
 import { useApp } from "@/lib/store"
-import { FORMATS, FORMAT_LABEL, METRIC_LABEL, PLATFORM_LABEL, STATUSES, STATUS_COLOR, STATUS_LABEL, type MetricKey, type Post, type PostMedia } from "@/lib/types"
+import { FORMATS, FORMAT_LABEL, METRIC_LABEL, PLATFORM_LABEL, SPOKEN_FORMATS, STATUSES, STATUS_COLOR, STATUS_LABEL, type MetricKey, type Post, type PostMedia } from "@/lib/types"
 import { cn, fmtShort, fromLocalInput, toLocalInput } from "@/lib/utils"
 
 import { FORMAT_ICON, InstagramIcon, LinkedinIcon } from "./icons"
@@ -40,7 +40,7 @@ function toDraft(post?: Partial<Post>): Draft {
 const CAPTION_LIMIT = { instagram: 2200, linkedin: 3000, ambos: 2200 }
 
 export function PostEditor() {
-  const { editor, closeEditor } = useApp()
+  const { editor, closeEditor, openPrompter } = useApp()
   const id = editor?.id ?? null
   const { data: post, isLoading } = usePost(id)
   const { data: pillars } = usePillars()
@@ -185,6 +185,7 @@ export function PostEditor() {
           <Field label={draft.format === "carrossel" ? "Slides" : draft.format === "reel" || draft.format === "video" ? "Roteiro" : "Texto"} hint={<span className="inline-flex items-center gap-1"><FormatIcon className="size-3" />markdown</span>}>
             <Textarea {...bind("script")} minRows={7} className="font-mono text-[13px]" />
           </Field>
+          {draft.script.trim() && SPOKEN_FORMATS.includes(draft.format) ? <Button className="-mt-2 self-start" onClick={() => openPrompter(draft)}><ScrollText /> Abrir no teleprompter</Button> : null}
           <Field label="Legenda" hint={<span className={cn("font-mono", draft.caption.length > limit && "text-danger")}>{draft.caption.length}/{limit}</span>}>
             <Textarea {...bind("caption")} minRows={4} />
           </Field>

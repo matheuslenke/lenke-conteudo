@@ -1,6 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
-import { Archive, ArrowRightLeft, CalendarClock, Copy, Ellipsis, Eye, Sparkles, Trash2 } from "lucide-react"
+import { Archive, ArrowRightLeft, CalendarClock, Copy, Ellipsis, Eye, ScrollText, Sparkles, Trash2 } from "lucide-react"
 import { motion } from "motion/react"
 import type { CSSProperties } from "react"
 import { toast } from "sonner"
@@ -8,10 +8,11 @@ import { toast } from "sonner"
 import { useDeletePost, useReorder, useSavePost } from "@/lib/api"
 import { MOTION } from "@/lib/motion"
 import { useApp } from "@/lib/store"
-import { FORMAT_LABEL, PLATFORM_LABEL, STATUSES, STATUS_COLOR, STATUS_LABEL, type Post, type Status } from "@/lib/types"
+import { FORMAT_LABEL, PLATFORM_LABEL, SPOKEN_FORMATS, STATUSES, STATUS_COLOR, STATUS_LABEL, type Post, type Status } from "@/lib/types"
 import { cn, compact, fmtShort, haptic } from "@/lib/utils"
 
 import { FORMAT_ICON, PlatformIcon } from "./icons"
+import { Button } from "./ui/button"
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from "./ui/menu"
 import { StatusDot } from "./ui/misc"
 
@@ -19,7 +20,7 @@ interface CardProps { post: Post; dragging?: boolean; overlay?: boolean; showSta
 
 /** Cartão de post. As ações secundárias ficam num menu que aparece no hover/foco (sempre visível no toque). */
 export function PostCard({ post, dragging, overlay, showStatus, className, style }: CardProps) {
-  const { openEditor } = useApp()
+  const { openEditor, openPrompter } = useApp()
   const FormatIcon = FORMAT_ICON[post.format]
   const when = post.status === "publicado" ? post.published_at : post.scheduled_at
   const late = post.scheduled_at && post.status !== "publicado" && new Date(post.scheduled_at) < new Date()
@@ -62,6 +63,9 @@ export function PostCard({ post, dragging, overlay, showStatus, className, style
         {post.metrics?.visualizacoes ? <span className="inline-flex items-center gap-1 font-mono"><Eye className="size-3.5" />{compact(post.metrics.visualizacoes)}</span> : null}
         {post.created_by === "mcp" ? <span className="inline-flex items-center gap-1 bg-ai-soft px-1.5 py-0.5 font-pixel text-[10px] text-ai-text uppercase" title="Criado pelo assistente via MCP"><Sparkles className="size-3" />IA</span> : null}
       </div>
+      {post.script.trim() && SPOKEN_FORMATS.includes(post.format) ? (
+        <Button size="sm" className="self-start pointer-coarse:h-11 pointer-coarse:px-3.5" onClick={(event) => { event.stopPropagation(); openPrompter(post) }} onKeyDown={(event) => event.stopPropagation()}><ScrollText /> Teleprompter</Button>
+      ) : null}
     </motion.article>
   )
 }
