@@ -252,6 +252,11 @@ const server = http.createServer(async (req, res) => {
     const file = url.pathname !== "/" ? await distFile(url.pathname) : null
     if (file) return await sendFile(res, file)
     if (path.extname(url.pathname)) throw new HttpError(404, "Não encontrado")
+    // Página viva do design system: a casca do app, sem dados. O cliente abre a versão sem login.
+    if (url.pathname === "/design" || url.pathname === "/design/") {
+      res.setHeader("X-Robots-Tag", "noindex")
+      return await sendFile(res, path.join(DIST, "index.html"))
+    }
     // Navegação: o app exige sessão.
     if (!auth.hasSession(req)) {
       res.writeHead(303, { Location: `/login?next=${encodeURIComponent(url.pathname + url.search)}` }).end()
