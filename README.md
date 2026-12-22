@@ -25,7 +25,7 @@ Atalhos: `⌘K`/`Ctrl+K` abre a busca de comandos, `N` cria um post, `1`–`4` t
 
 **Teleprompter:** nos reels, vídeos e stories com roteiro, o botão no cartão (ou no editor) abre as falas em tela cheia, com contagem de 3 s, velocidade, tamanho da letra, parada a cada fala e espelhamento. Toque na tela para começar ou pausar e arraste para reposicionar; espaço e setas (teclado ou controle Bluetooth) também funcionam. Cada parágrafo do roteiro é uma fala; títulos (`#`), citações (`>`) e linhas `[entre colchetes]` são anotações e não aparecem.
 
-**PWA:** instalável (Chrome/Edge/Android pelo botão em Estratégia; no iPhone, Compartilhar → Adicionar à Tela de Início), funciona offline com a última versão dos dados, avisa quando há versão nova e tem atalhos (Novo post, Novidades, Calendário).
+**PWA:** instalável (Chrome/Edge/Android pelo botão em Estratégia; no iPhone, Compartilhar → Adicionar à Tela de Início), funciona offline com a última versão dos dados, avisa "Atualização disponível" depois de cada deploy (procura ao abrir, ao voltar para o app e a cada 5 minutos; a versão em uso aparece na barra lateral e em Estratégia → Preferências) e tem atalhos (Novo post, Novidades, Calendário).
 
 Cada post tem gancho, ângulo crítico, roteiro, legenda, CTA, hashtags, fontes, notas, URL publicada e métricas.
 

@@ -4,7 +4,9 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
-RUN npm run build
+# Muda a cada commit: todo deploy gera uma versão nova do app, mesmo se só o servidor mudou.
+ARG APP_COMMIT=""
+RUN APP_COMMIT="$APP_COMMIT" npm run build
 
 # 2) Servidor (API, MCP, arquivos do build)
 FROM node:22-alpine
