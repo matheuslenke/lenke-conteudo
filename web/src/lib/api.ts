@@ -34,6 +34,8 @@ export type PostInput = Partial<Omit<Post, "id" | "pillar_name" | "pillar_color"
 export const usePillars = () => useQuery({ queryKey: ["pillars"], queryFn: () => api<Pillar[]>("pillars") })
 export const usePosts = (archived = false) => useQuery({ queryKey: ["posts", archived], queryFn: () => api<Post[]>(`posts${archived ? "?arquivados=1" : ""}`) })
 export const usePost = (id: string | null) => useQuery({ queryKey: ["post", id], queryFn: () => api<Post>(`posts/${id}`), enabled: Boolean(id) })
+/** Post aberto no teleprompter: confere a cada 5 s se o roteiro mudou em outro aparelho ou pelo assistente. */
+export const useLivePost = (id: string | null) => useQuery({ queryKey: ["post", id], queryFn: () => api<Post>(`posts/${id}`), enabled: Boolean(id), staleTime: 0, refetchInterval: 5_000 })
 export const usePostHistory = (id: string | null) => useQuery({ queryKey: ["post", id, "history"], queryFn: () => api<PostEvent[]>(`posts/${id}/history`), enabled: Boolean(id) })
 export const useOverview = () => useQuery({ queryKey: ["overview"], queryFn: () => api<Overview>("overview") })
 export const useProfile = () => useQuery({ queryKey: ["profile"], queryFn: () => api<{ content: string; updated_at: string }>("profile") })

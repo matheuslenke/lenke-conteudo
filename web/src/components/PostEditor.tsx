@@ -54,7 +54,15 @@ export function PostEditor() {
   useEffect(() => {
     if (!editor) { initializedFor.current = null; return }
     if (editor.id && !post) return
-    if (initializedFor.current?.editor === editor && initializedFor.current?.postId === (post?.id ?? null)) return
+    if (initializedFor.current?.editor === editor && initializedFor.current?.postId === (post?.id ?? null)) {
+      // O post chegou mais novo do servidor (ex.: editado pelo assistente): atualiza só os campos que não foram mexidos aqui.
+      if (!post) return
+      const fresh = toDraft(post)
+      const untouched = (current: Draft, key: keyof Draft) => JSON.stringify(current[key]) === JSON.stringify(base[key])
+      setDraft((current) => Object.fromEntries(Object.entries(fresh).map(([key, value]) => [key, untouched(current, key as keyof Draft) ? value : current[key as keyof Draft]])) as Draft)
+      setBase(fresh)
+      return
+    }
     initializedFor.current = { editor, postId: post?.id ?? null }
     const initial = toDraft(editor.id ? { ...post, ...editor.defaults } : editor.defaults)
     setDraft(initial)
@@ -185,7 +193,10 @@ export function PostEditor() {
           <Field label={draft.format === "carrossel" ? "Slides" : draft.format === "reel" || draft.format === "video" ? "Roteiro" : "Texto"} hint={<span className="inline-flex items-center gap-1"><FormatIcon className="size-3" />markdown</span>}>
             <Textarea {...bind("script")} minRows={7} className="font-mono text-[13px]" />
           </Field>
-          {draft.script.trim() && SPOKEN_FORMATS.includes(draft.format) ? <Button className="-mt-2 self-start" onClick={() => openPrompter(draft)}><ScrollText /> Abrir no teleprompter</Button> : null}
+          {draft.script.trim() && SPOKEN_FORMATS.includes(draft.format) ? <Button className="-mt-2 self-start" onClick={() => {
+            const saved = draft.script === base.script && draft.notes === base.notes
+            openPrompter({ id: saved ? id : null, title: draft.title, script: draft.script, notes: draft.notes, updated_at: saved ? post?.updated_at : undefined })
+          }}><ScrollText /> Abrir no teleprompter</Button> : null}
           <Field label="Legenda" hint={<span className={cn("font-mono", draft.caption.length > limit && "text-danger")}>{draft.caption.length}/{limit}</span>}>
             <Textarea {...bind("caption")} minRows={4} />
           </Field>

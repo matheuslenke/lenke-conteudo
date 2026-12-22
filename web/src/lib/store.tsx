@@ -4,7 +4,8 @@ import type { Platform, Post } from "./types"
 
 export interface Filters { text: string; platform: Platform | ""; pillar: string }
 export type EditorTarget = { id: string | null; defaults?: Partial<Post> } | null
-export type PrompterTarget = { title: string; script: string } | null
+/** Com `id`, o teleprompter acompanha o post salvo; sem ele, mostra um rascunho do editor. */
+export type PrompterTarget = ({ id: string | null } & Pick<Post, "title" | "script" | "notes"> & Partial<Pick<Post, "updated_at">>) | null
 
 interface AppState {
   filters: Filters
@@ -12,7 +13,7 @@ interface AppState {
   editor: EditorTarget
   openEditor: (id: string | null, defaults?: Partial<Post>) => void
   closeEditor: () => void
-  /** Roteiro aberto no teleprompter (o do rascunho, se veio do editor). */
+  /** Roteiro aberto no teleprompter. */
   prompter: PrompterTarget
   openPrompter: (target: NonNullable<PrompterTarget>) => void
   closePrompter: () => void
