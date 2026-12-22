@@ -48,9 +48,12 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globIgnores: ["previews/**"],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
         navigateFallback: "/index.html",
         // Rotas do servidor nunca caem no app em cache.
-        navigateFallbackDenylist: [/^\/(api|login|logout|mcp|oauth|\.well-known|health|design-system)/],
+        navigateFallbackDenylist: [/^\/(api|login|logout|mcp|oauth|\.well-known|health|design-system|previews)/],
         runtimeCaching: [
           {
             // Leitura da API: rede primeiro, cache como reserva offline.

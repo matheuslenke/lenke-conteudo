@@ -11,6 +11,16 @@ export type NewsStatus = (typeof NEWS_STATUSES)[number]
 export type Metrics = Partial<Record<MetricKey, number>> & { atualizado_em?: string; observacao?: string }
 export type MetricKey = "visualizacoes" | "alcance" | "curtidas" | "comentarios" | "salvamentos" | "compartilhamentos" | "novos_seguidores"
 
+export interface PostMedia {
+  id: string
+  filename: string
+  mime_type: string
+  url: string
+  size_bytes: number | null
+  position: number
+  created_at: string
+}
+
 export interface Post {
   id: string
   title: string
@@ -32,6 +42,7 @@ export interface Post {
   cta: string
   notes: string
   source_urls: string[]
+  media: PostMedia[]
   metrics: Metrics
   created_by: "web" | "mcp" | null
   created_at: string

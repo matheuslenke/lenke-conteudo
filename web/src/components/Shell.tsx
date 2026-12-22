@@ -1,4 +1,4 @@
-import { LogOut, Monitor, Moon, Palette, Plus, Search, Sun, WifiOff } from "lucide-react"
+import { ArrowUpRight, Film, LogOut, Monitor, Moon, Palette, Plus, Search, Sun, WifiOff } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useState, type ReactNode } from "react"
 
@@ -70,6 +70,11 @@ function Sidebar({ view }: { view: View }) {
             </a>
           )
         })}
+        <a href="https://studio.prontera.tech" target="_blank" rel="noopener noreferrer" className="tactile group relative mt-1 flex h-9 items-center gap-2.5 border-t border-line-subtle pt-1 text-[14px] font-medium text-ink-2 outline-none hover:bg-sunken/60 hover:text-ink-1 hover:shadow-[inset_0_-3px_0_var(--amarelo)]">
+          <Film className="relative size-[18px] text-ink-3 group-hover:text-accent-text" />
+          <span className="relative flex-1">Editor de vídeo</span>
+          <ArrowUpRight className="relative size-3.5 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-1" />
+        </a>
       </nav>
 
       <div className="mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-2.5">
@@ -171,6 +176,7 @@ function MobileHeader({ view, actions }: { view: View; actions?: ReactNode }) {
           <motion.span animate={{ opacity: scrolled ? 1 : 0, y: scrolled ? 0 : 6 }} transition={{ duration: 0.18, ease: MOTION.smoothEase }} className="font-display text-[17px] font-semibold">{VIEW_TITLE[view]}</motion.span>
         </div>
         {actions}
+        <a href="https://studio.prontera.tech" target="_blank" rel="noopener noreferrer" aria-label="Abrir Editor de vídeo" className="tactile grid size-9 place-items-center text-ink-2 hover:bg-sunken/60 hover:text-ink-1"><Film className="size-5" /></a>
         <Button variant="ghost" size="icon" aria-label="Buscar" onClick={() => setCommandOpen(true)}><Search /></Button>
         <Button variant="plain" size="icon" aria-label="Novo post" onClick={() => { haptic(); openEditor(null) }}><Plus className="!size-6" /></Button>
       </div>

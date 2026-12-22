@@ -9,6 +9,7 @@ export const INSTRUCTIONS = `Conteúdo Lenke: planejamento de conteúdo do Lenke
 - Fluxo de status: ideia → roteiro → producao → edicao → agendado → publicado (ou arquivado). Use mover_post para mudar o status e reordenar_coluna para mudar a ordem.
 - Para pautas atuais: novidades lista o que foi coletado dos feeds de IA (atualizar_novidades busca de novo); ler_url lê uma notícia ou página. Complemente com sua própria busca na web e no X/Twitter quando disponível. Sempre cite a fonte (source_urls) e separe fato de opinião.
 - Um bom post aqui tem: gancho forte (hook), ângulo crítico (critical_angle: o que ninguém está dizendo, riscos, custo, hype x realidade), roteiro (script) e legenda (caption) com CTA.
+- Peças visuais e prints ficam anexados no post via midias (use adicionar_midia / remover_midia ou midias_urls em criar_post), nunca soltos apenas em notas.
 - Datas no fuso America/Sao_Paulo, no formato AAAA-MM-DD HH:MM. Textos em português do Brasil.
 - Criar, editar, mover e reordenar são diretos. excluir_post é definitivo: só chame depois que o usuário confirmar; prefira arquivar (mover_post para arquivado).`
 
@@ -58,6 +59,7 @@ function fullPost(post) {
     cta: post.cta,
     notas: post.notes,
     fontes: post.source_urls,
+    midias: (post.media ?? []).map((m) => ({ id: m.id, arquivo: m.filename, url: m.url, posicao: m.position })),
     url_publicado: post.published_url,
     metricas: post.metrics,
     atualizado_em: formatLocal(post.updated_at),
@@ -171,10 +173,12 @@ export function registerTools(server, { store, feeds }) {
       titulo: postFields.titulo,
       status: z.enum(STATUSES).optional().describe("Padrão: ideia"),
       novidade_id: z.string().uuid().optional().describe("Se o post nasceu de uma novidade, o id dela (marca a novidade como usada e adiciona a URL às fontes)"),
+      midias_urls: z.array(z.string().max(500)).max(30).optional().describe("URLs de peças/prints (/previews/... ou https://...) para anexar ao post"),
     },
     annotations: WRITE,
   }, async (args) => {
     const columns = toColumns(args)
+    if (args.midias_urls) columns.media_urls = args.midias_urls
     if (args.novidade_id) {
       const news = await store.getNews(args.novidade_id)
       columns.source_urls = [...new Set([...(columns.source_urls ?? []), news.url])]
@@ -249,6 +253,27 @@ export function registerTools(server, { store, feeds }) {
     const post = await store.getPost(id)
     await store.deletePost(id)
     return { excluido: post.title }
+  })
+
+  tool("adicionar_midia", {
+    title: "Anexar imagem/peça ao post",
+    description: "Vincula uma peça visual ou print (/previews/... ou https://...) diretamente ao post, separado das notas.",
+    inputSchema: {
+      post_id: postId,
+      url: z.string().min(1).max(500).describe("URL da imagem (/previews/... ou https://...)"),
+      arquivo: z.string().max(140).optional().describe("Nome opcional do arquivo"),
+    },
+    annotations: WRITE,
+  }, async ({ post_id, url, arquivo }) => ({ midia: await store.addPostMedia(post_id, { url, filename: arquivo }) }))
+
+  tool("remover_midia", {
+    title: "Remover imagem/peça do post",
+    description: "Remove uma peça visual anexada ao post. Só use quando o usuário pedir.",
+    inputSchema: { post_id: postId, media_id: z.string().uuid().describe("id da mídia") },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+  }, async ({ post_id, media_id }) => {
+    await store.deletePostMedia(post_id, media_id)
+    return { removida: media_id }
   })
 
   // ---------- perfil e pilares ----------

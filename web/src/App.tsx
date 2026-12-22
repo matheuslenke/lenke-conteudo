@@ -69,7 +69,21 @@ function UpdatePrompt() {
     onRegisteredSW(_url, registration) { if (registration) setInterval(() => registration.update(), 60 * 60 * 1000) },
   })
   useEffect(() => {
-    if (needRefresh) toast("Nova versão disponível", { duration: Infinity, action: { label: "Atualizar", onClick: () => updateServiceWorker(true) } })
+    if (!needRefresh) return
+    toast("Nova versão disponível", {
+      id: "pwa-update",
+      duration: Infinity,
+      action: {
+        label: "Atualizar",
+        onClick: async () => {
+          let reloaded = false
+          const reload = () => { if (!reloaded) { reloaded = true; window.location.reload() } }
+          navigator.serviceWorker?.addEventListener("controllerchange", reload, { once: true })
+          try { await updateServiceWorker(true) } catch { /* fallback abaixo recarrega */ }
+          setTimeout(reload, 1200)
+        },
+      },
+    })
   }, [needRefresh, updateServiceWorker])
   return null
 }

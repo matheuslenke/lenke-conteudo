@@ -1,6 +1,6 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import type { NewsItem, NewsStatus, Overview, Pillar, Post, PostEvent, Source, Status } from "./types"
+import type { NewsItem, NewsStatus, Overview, Pillar, Post, PostEvent, PostMedia, Source, Status } from "./types"
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message) }
@@ -28,7 +28,7 @@ export const queryClient = new QueryClient({
   },
 })
 
-export type PostInput = Partial<Omit<Post, "id" | "pillar_name" | "pillar_color" | "created_at" | "updated_at" | "created_by" | "hashtags">> & { hashtags?: string[] | string }
+export type PostInput = Partial<Omit<Post, "id" | "pillar_name" | "pillar_color" | "created_at" | "updated_at" | "created_by" | "hashtags" | "media">> & { hashtags?: string[] | string; media_urls?: string[] }
 
 // ---------- leituras ----------
 export const usePillars = () => useQuery({ queryKey: ["pillars"], queryFn: () => api<Pillar[]>("pillars") })
@@ -57,6 +57,48 @@ export function useSavePost() {
 export function useDeletePost() {
   const invalidate = useInvalidate()
   return useMutation({ mutationFn: (id: string) => api(`posts/${id}`, { method: "DELETE" }), onSuccess: () => invalidate("posts", "overview", "pillars") })
+}
+
+export function useUploadPostMedia() {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: async ({ postId, file }: { postId: string; file: File }) => {
+      const response = await fetch(`/api/posts/${postId}/media`, {
+        method: "POST",
+        headers: {
+          "content-type": file.type || "image/png",
+          "x-app": "1",
+          "x-filename": encodeURIComponent(file.name || "print.png"),
+        },
+        body: file,
+        credentials: "same-origin",
+      })
+      if (response.status === 401) {
+        location.href = `/login?next=${encodeURIComponent(location.pathname + location.hash)}`
+        throw new ApiError(401, "Sua sessão expirou. Entre de novo.")
+      }
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) throw new ApiError(response.status, data.error ?? `Erro ao enviar imagem (${response.status}).`)
+      return data as PostMedia
+    },
+    onSuccess: () => invalidate("posts", "post"),
+  })
+}
+
+export function useDeletePostMedia() {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: ({ postId, mediaId }: { postId: string; mediaId: string }) => api(`posts/${postId}/media/${mediaId}`, { method: "DELETE" }),
+    onSuccess: () => invalidate("posts", "post"),
+  })
+}
+
+export function useReorderPostMedia() {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: ({ postId, ids }: { postId: string; ids: string[] }) => api<Post>(`posts/${postId}/media/reorder`, { method: "POST", body: { ids } }),
+    onSuccess: () => invalidate("posts", "post"),
+  })
 }
 
 /** Reordena com atualização otimista: o cartão fica onde foi solto enquanto a API responde. */

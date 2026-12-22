@@ -10,7 +10,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { createAuth } from "./auth.mjs"
 import { createFeeds } from "./feeds.mjs"
 import { INSTRUCTIONS, registerTools } from "./mcp/tools.mjs"
-import { FORMATS, PLATFORMS, STATUSES, UserError, createStore } from "./store.mjs"
+import { ALLOWED_IMAGE_TYPES, FORMATS, MAX_MEDIA_BYTES, PLATFORMS, STATUSES, UserError, createStore } from "./store.mjs"
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT ?? 8080)
@@ -108,10 +108,12 @@ async function handleApi(req, res, url) {
   // Mutations exigem o header do app: um formulário de outro site não consegue mandá-lo.
   if (req.method !== "GET" && req.headers["x-app"] !== "1") throw new HttpError(403, "Requisição sem o header do app")
   const parts = url.pathname.split("/").filter(Boolean).slice(1) // sem "api"
-  const [resource, id, action] = parts
+  const [resource, id, action, subId] = parts
   const q = url.searchParams
   const literal = `${req.method} ${parts.join("/")}`
-  const route = literal === "POST news/refresh" ? literal : `${req.method} ${resource}${id ? "/:id" : ""}${action ? `/${action}` : ""}`
+  const route = literal === "POST news/refresh"
+    ? literal
+    : `${req.method} ${resource}${id ? "/:id" : ""}${action ? `/${action}` : ""}${subId ? (subId === "reorder" ? "/reorder" : "/:subId") : ""}`
 
   switch (route) {
     case "GET bootstrap":
@@ -123,6 +125,23 @@ async function handleApi(req, res, url) {
     case "PATCH posts/:id": return store.updatePost(id, await readJson(req))
     case "DELETE posts/:id": await store.deletePost(id); return { ok: true }
     case "GET posts/:id/history": return store.postHistory(id)
+    case "POST posts/:id/media": {
+      const contentType = String(req.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase()
+      if (ALLOWED_IMAGE_TYPES.has(contentType)) {
+        const data = await readBody(req, MAX_MEDIA_BYTES)
+        const rawName = String(req.headers["x-filename"] ?? "")
+        let filename = rawName
+        try { filename = decodeURIComponent(rawName) } catch { /* mantém bruto */ }
+        return store.addPostMedia(id, { filename, mimeType: contentType, data })
+      }
+      const body = await readJson(req)
+      return store.addPostMedia(id, { filename: body.filename, mimeType: body.mime_type, url: body.url })
+    }
+    case "POST posts/:id/media/reorder": {
+      const body = await readJson(req)
+      return store.reorderPostMedia(id, body.ids)
+    }
+    case "DELETE posts/:id/media/:subId": await store.deletePostMedia(id, subId); return { ok: true }
     case "POST reorder": {
       const body = await readJson(req)
       if (!Array.isArray(body.ids)) throw new HttpError(400, "ids obrigatório")
@@ -161,7 +180,7 @@ async function handleApi(req, res, url) {
 // ---------- arquivos estáticos (build do Vite em web/dist) ----------
 
 const DIST = path.join(ROOT, "web", "dist")
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".json": "application/json", ".woff2": "font/woff2" }
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".json": "application/json", ".woff2": "font/woff2" }
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 
 /** Devolve o caminho de um arquivo do build, ou null. */
@@ -195,6 +214,24 @@ const server = http.createServer(async (req, res) => {
     if (await auth.handle(req, res, url, readBody)) return
     if (url.pathname.startsWith("/api/")) {
       if (!auth.hasSession(req)) return sendJson(res, 401, { error: "Faça login" })
+      const mediaMatch = /^\/api\/media\/([0-9a-f-]+)$/i.exec(url.pathname)
+      if (mediaMatch && (req.method === "GET" || req.method === "HEAD")) {
+        const media = await store.getMedia(mediaMatch[1])
+        if (!media.data && media.url) {
+          res.writeHead(302, { Location: media.url, "Cache-Control": "no-store" }).end()
+          return
+        }
+        const safeDisposition = media.filename.replace(/["\\\r\n]/g, "_")
+        res.writeHead(200, {
+          "Content-Type": media.mime_type,
+          "Content-Length": media.data.length,
+          "Cache-Control": "private, max-age=31536000, immutable",
+          "X-Content-Type-Options": "nosniff",
+          "Content-Disposition": `inline; filename="${safeDisposition}"`,
+        })
+        res.end(req.method === "HEAD" ? undefined : media.data)
+        return
+      }
       return sendJson(res, 200, await handleApi(req, res, url))
     }
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Método não permitido")

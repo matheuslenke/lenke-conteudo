@@ -351,6 +351,45 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
 .revoada-legenda{margin-top:8px;font-size:14px;line-height:20px;color:var(--text-2)}
 .ladrilho{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:16px 6px 18px}
 .ladrilho .tile{width:192px;height:68px;background:var(--revoada-cor) 0 0/192px 68px;image-rendering:pixelated;outline:2px dashed var(--amarelo);outline-offset:4px;background-color:var(--preto)}
+
+/* grafos e ontologias (v5) */
+.grafo-palco{position:relative;overflow:hidden;background:var(--preto);border:1px solid var(--linha);padding:26px 24px 22px;clip-path:var(--steps)}
+.grafo-palco .revoada{pointer-events:none}
+.grafo-palco-head{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.grafo-palco-head .pixel{color:var(--amarelo);font-size:12px}
+.grafo-palco-head .mono{color:var(--cinza);font-size:11px}
+.grafo-svg-wrap{position:relative;z-index:1;width:100%;overflow-x:auto}
+.grafo-svg{display:block;width:100%;min-width:680px;height:auto;shape-rendering:crispEdges}
+.grafo-legenda{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--cinza)}
+.grafo-legenda span{display:inline-flex;align-items:center;gap:8px}
+.grafo-legenda i{width:10px;height:10px;display:inline-block;flex:none}
+.grafo-anatomia{display:grid;gap:16px;margin-top:18px}
+@media(min-width:760px){.grafo-anatomia{grid-template-columns:repeat(3,1fr)}}
+.no-demo{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;font-family:"Sora",sans-serif;font-weight:700;font-size:14px;margin:10px 0 12px;clip-path:var(--steps-sm)}
+.no-raiz{background:var(--vermelho-profundo);color:#fff}
+.no-entidade{background:var(--grafite);color:var(--branco-gelo);border:2px solid var(--azul-eletrico)}
+.no-regra{background:var(--preto);color:var(--branco-gelo);border:1px solid var(--linha)}
+.no-regra i{width:8px;height:8px;background:var(--amarelo);display:inline-block}
+
+/* mocks adicionais de carrossel e stories */
+.carrossel-spec{background:#0A0A12;border:1px solid var(--linha);border-left:4px solid var(--azul-eletrico);padding:11px 12px;font-family:"JetBrains Mono",monospace;font-size:10.5px;line-height:1.55;color:#C3CADF;margin-top:12px;clip-path:var(--steps-sm)}
+.carrossel-spec .k{color:var(--amarelo);font-weight:700}
+.carrossel-bullets{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px;font-size:13px;line-height:1.38;color:#C3CADF}
+.carrossel-bullets li{display:flex;gap:8px;align-items:flex-start}
+.carrossel-bullets i{width:7px;height:7px;margin-top:5px;flex:none;display:inline-block}
+.carrossel-bullets strong{color:var(--branco-gelo)}
+.story-safe{width:min(300px,86vw);aspect-ratio:9/16;background:var(--preto);color:var(--branco-gelo);border:1px solid var(--linha);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:58px 22px 72px;clip-path:var(--steps)}
+.story-safe .dither{position:absolute;left:0;right:0;top:0;opacity:.8}
+.story-safe .dither.sobe{top:auto;bottom:0}
+.story-safe .zona-topo,.story-safe .zona-base{position:absolute;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-gelo);background:rgba(0,163,255,.08);pointer-events:none}
+.story-safe .zona-topo{top:0;height:50px;border-bottom:1px dashed rgba(0,163,255,.55)}
+.story-safe .zona-base{bottom:0;height:62px;border-top:1px dashed rgba(0,163,255,.55)}
+.story-safe>*:not(.dither):not(.zona-topo):not(.zona-base):not(.revoada){position:relative;z-index:1}
+.story-safe .sticker-box{margin-top:14px;border:2px dashed rgba(255,210,63,.65);background:rgba(18,18,26,.78);padding:14px 12px 34px;text-align:center}
+.story-safe .sticker-box .pixel{font-size:9.5px;color:var(--amarelo);display:block;margin-bottom:4px}
+.story-safe .sticker-box p{font-size:11.5px;line-height:1.35;color:#C3CADF}
+.story-safe .vermelho{color:var(--vermelho)}
+.story-safe .amarelo{color:var(--amarelo)}
 </style>
 </head>
 <body>
@@ -370,6 +409,7 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
       <a href="#forma">Forma</a>
       <a href="#mascote">Mascote</a>
       <a href="#pattern">Pattern</a>
+      <a href="#grafos">Grafos</a>
       <a href="#componentes">Componentes</a>
       <a href="#capas">Capas</a>
       <a href="#voz">Voz</a>
@@ -386,6 +426,7 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
         <a href="#forma">Forma</a>
         <a href="#mascote">Mascote</a>
         <a href="#pattern">Pattern</a>
+        <a href="#grafos">Grafos</a>
         <a href="#componentes">Componentes</a>
         <a href="#capas">Capas</a>
         <a href="#voz">Voz</a>
@@ -596,12 +637,12 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
         <span class="num">Tamanhos</span>
         <h3>Legível do avatar ao selo</h3>
         <div class="tamanhos">
-          <figure><svg class="duck" style="width:112px;height:auto" aria-hidden="true"><use href="#pato"/></svg><figcaption>112px · capa</figcaption></figure>
-          <figure><svg class="duck" style="width:64px;height:auto" aria-hidden="true"><use href="#pato"/></svg><figcaption>64px · selo</figcaption></figure>
-          <figure><svg class="duck" style="width:36px;height:auto" aria-hidden="true"><use href="#pato"/></svg><figcaption>36px · assinatura</figcaption></figure>
-          <figure><svg class="duck" style="width:20px;height:auto" aria-hidden="true"><use href="#pato"/></svg><figcaption>20px · bullet</figcaption></figure>
+          <figure><svg class="duck" style="width:112px;height:88px" aria-hidden="true"><use href="#pato"/></svg><figcaption>112×88 · 4× capa</figcaption></figure>
+          <figure><svg class="duck" style="width:84px;height:66px" aria-hidden="true"><use href="#pato"/></svg><figcaption>84×66 · 3× selo</figcaption></figure>
+          <figure><svg class="duck" style="width:56px;height:44px" aria-hidden="true"><use href="#pato"/></svg><figcaption>56×44 · 2× assinatura</figcaption></figure>
+          <figure><svg class="duck" style="width:28px;height:22px" aria-hidden="true"><use href="#pato"/></svg><figcaption>28×22 · 1× micro</figcaption></figure>
         </div>
-        <p>Pixel quadrado escala sem borrar em qualquer tamanho — é vetor desenhado em grade. Abaixo de 20px ele vira mancha amarela: aí entra só o bloco amarelo de 8px como marcador.</p>
+        <p><strong>Escala sempre inteira</strong> sobre a grade <span class="mono" style="font-size:12px">28×22</span> (1×, 2×, 3×, 4×…). Larguras quebradas com <span class="mono" style="font-size:12px">crispEdges</span> arredondam colunas diferentes e deformam o olho e os óculos. Abaixo de 28px, entra só o bloco quadrado de 8px como marcador.</p>
       </div>
     </div>
     <div class="grid cols-3" style="margin-top:18px">
@@ -640,6 +681,7 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
         <li><strong>Um patinho colorido por peça.</strong> Ele é assinatura, não papel de parede: repetido em cores, vira enfeite e perde a graça. Quando a peça pede repetição, use a <a href="#pattern">revoada tonal</a>, que é textura e não conta como patinho.</li>
         <li><strong>Sempre sobre preto ou vermelho profundo</strong> — é onde o amarelo acende e o contorno preto aparece. Sobre branco, só dentro de bloco vermelho ou preto.</li>
         <li><strong>Não redesenhar, não girar, não trocar a cor.</strong> O sprite é um só; as variações oficiais são a de óculos e a versão tonal da revoada, gerada do mesmo sprite.</li>
+        <li><strong>Escala inteira obrigatória (28×22):</strong> use múltiplos exatos (<span class="mono" style="font-size:12px">28×22</span>, <span class="mono" style="font-size:12px">56×44</span>, <span class="mono" style="font-size:12px">84×66</span>, <span class="mono" style="font-size:12px">112×88</span>, <span class="mono" style="font-size:12px">196×154</span>). Em escala quebrada, os pixels deixam de ser quadrados e o olho perde simetria.</li>
         <li><strong>Humor no mascote, seriedade no conteúdo:</strong> o patinho nunca segura placa com o gancho nem substitui o dado.</li>
       </ul>
     </div>
@@ -676,6 +718,153 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
           <li><strong>Capa de reel:</strong> revoada só fora da zona do gancho e das áreas que a interface do Instagram cobre.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- GRAFOS E ONTOLOGIAS -->
+  <section id="grafos">
+    <div class="sec-head">
+      <span class="pixel">05c · Grafos e ontologias</span>
+      <h2>Conceitos conectados na grade de pixels</h2>
+      <p class="lead">Ontologias, mapas de agentes e fluxos de decisão têm tudo a ver com o conteúdo técnico do @lenke.ai. Em vez de teias neon com glow borrado, o grafo aqui segue a mesma geometria do sistema: nós em degrau, arestas ortogonais em 90° e predicados em fonte mono.</p>
+    </div>
+
+    <div class="grafo-palco">
+      <div class="revoada" style="--tinta:var(--branco-gelo);--forca:.045" aria-hidden="true"></div>
+      <div class="grafo-palco-head">
+        <span class="pixel">Exemplo vivo · Ontologia de agentes proativos</span>
+        <span class="mono">grade 4px · arestas 90° · 7 nós</span>
+      </div>
+      <div class="grafo-svg-wrap">
+        <svg class="grafo-svg" viewBox="0 0 920 340" role="img" aria-label="Grafo ortogonal de ontologia: Agente Proativo conectado a OpenAI Dots, Gemini Minis e Claude Duet, com relações executa_em VM na nuvem, herda_regra Acesso zero e valida Permissões e cota">
+          <!-- Arestas ortogonais 90° -->
+          <g fill="none" stroke-width="2">
+            <!-- Agente Proativo -> VM na nuvem -->
+            <path d="M 244 74 H 660" stroke="#00A3FF"/>
+            <!-- Agente Proativo -> 3 instâncias -->
+            <path d="M 140 104 V 164 H 140 V 196" stroke="#9AA3B8"/>
+            <path d="M 140 164 H 424 V 196" stroke="#9AA3B8"/>
+            <path d="M 424 164 H 696 V 196" stroke="#9AA3B8"/>
+            <!-- Gemini Minis -> Acesso zero -->
+            <path d="M 424 252 V 292 H 264" stroke="#FFD23F"/>
+            <!-- Olhar crítico (Permissões & cota) -> valida instâncias -->
+            <path d="M 696 252 V 292 H 604" stroke="#FF2E3F"/>
+            <path d="M 768 104 V 164 H 696" stroke="#2A2A3A" stroke-dasharray="6 4"/>
+          </g>
+
+          <!-- Pontas de seta quadradas/pixeladas -->
+          <g>
+            <rect x="656" y="70" width="8" height="8" fill="#00A3FF"/>
+            <rect x="136" y="192" width="8" height="8" fill="#9AA3B8"/>
+            <rect x="420" y="192" width="8" height="8" fill="#9AA3B8"/>
+            <rect x="692" y="192" width="8" height="8" fill="#9AA3B8"/>
+            <rect x="260" y="288" width="8" height="8" fill="#FFD23F"/>
+            <rect x="600" y="288" width="8" height="8" fill="#FF2E3F"/>
+          </g>
+
+          <!-- Badges de predicado sobre as arestas -->
+          <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">
+            <rect x="386" y="61" width="116" height="24" fill="#07070B" stroke="#00A3FF" stroke-width="1"/>
+            <text x="444" y="77" fill="#8FD8FF">executa_em</text>
+
+            <rect x="218" y="151" width="128" height="24" fill="#07070B" stroke="#2A2A3A" stroke-width="1"/>
+            <text x="282" y="167" fill="#9AA3B8">tem_instância</text>
+
+            <rect x="304" y="279" width="108" height="24" fill="#07070B" stroke="#FFD23F" stroke-width="1"/>
+            <text x="358" y="295" fill="#FFD23F">herda_regra</text>
+
+            <rect x="614" y="279" width="76" height="24" fill="#07070B" stroke="#FF2E3F" stroke-width="1"/>
+            <text x="652" y="295" fill="#FF6B78">valida</text>
+          </g>
+
+          <!-- NÓ RAIZ (Vermelho profundo + sombra dura amarela) -->
+          <g>
+            <rect x="42" y="48" width="208" height="62" fill="#FFD23F"/>
+            <rect x="36" y="42" width="208" height="62" fill="#C40E24"/>
+            <text x="54" y="65" font-family="Silkscreen, monospace" font-size="10" fill="#FFD23F">CLASSE · RAIZ</text>
+            <text x="54" y="88" font-family="Sora, sans-serif" font-size="16" font-weight="700" fill="#F4F6FF">Agente Proativo</text>
+          </g>
+
+          <!-- NÓ AMBIENTE (Azul elétrico) -->
+          <g>
+            <rect x="670" y="48" width="212" height="62" fill="#2A2A3A"/>
+            <rect x="664" y="42" width="212" height="62" fill="#12121A" stroke="#00A3FF" stroke-width="2"/>
+            <text x="682" y="65" font-family="Silkscreen, monospace" font-size="10" fill="#8FD8FF">AMBIENTE</text>
+            <text x="682" y="88" font-family="Sora, sans-serif" font-size="16" font-weight="700" fill="#F4F6FF">VM + Browser Cloud</text>
+          </g>
+
+          <!-- NÓS INSTÂNCIA (Grafite + borda azul) -->
+          <g>
+            <rect x="42" y="204" width="204" height="54" fill="#2A2A3A"/>
+            <rect x="36" y="198" width="204" height="54" fill="#12121A" stroke="#00A3FF" stroke-width="2"/>
+            <text x="52" y="218" font-family="JetBrains Mono, monospace" font-size="10" fill="#8FD8FF">INSTÂNCIA · OPENAI</text>
+            <text x="52" y="239" font-family="Sora, sans-serif" font-size="15" font-weight="700" fill="#F4F6FF">OpenAI Dots</text>
+          </g>
+          <g>
+            <rect x="326" y="204" width="204" height="54" fill="#2A2A3A"/>
+            <rect x="320" y="198" width="204" height="54" fill="#12121A" stroke="#FFD23F" stroke-width="2"/>
+            <text x="336" y="218" font-family="JetBrains Mono, monospace" font-size="10" fill="#FFD23F">INSTÂNCIA · GOOGLE</text>
+            <text x="336" y="239" font-family="Sora, sans-serif" font-size="15" font-weight="700" fill="#F4F6FF">Gemini Minis</text>
+          </g>
+          <g>
+            <rect x="602" y="204" width="204" height="54" fill="#2A2A3A"/>
+            <rect x="596" y="198" width="204" height="54" fill="#12121A" stroke="#FF2E3F" stroke-width="2"/>
+            <text x="612" y="218" font-family="JetBrains Mono, monospace" font-size="10" fill="#FF6B78">INSTÂNCIA · ANTHROPIC</text>
+            <text x="612" y="239" font-family="Sora, sans-serif" font-size="15" font-weight="700" fill="#F4F6FF">Claude Duet</text>
+          </g>
+
+          <!-- NÓS REGRA / RESTRIÇÃO (Preto + acento) -->
+          <g>
+            <rect x="36" y="268" width="224" height="48" fill="#07070B" stroke="#2A2A3A" stroke-width="2"/>
+            <rect x="36" y="268" width="6" height="48" fill="#FFD23F"/>
+            <text x="54" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#FFD23F">REGRA · GOVERNANÇA</text>
+            <text x="54" y="306" font-family="Sora, sans-serif" font-size="13.5" font-weight="700" fill="#F4F6FF">Acesso zero inicial</text>
+          </g>
+          <g>
+            <rect x="434" y="268" width="166" height="48" fill="#07070B" stroke="#2A2A3A" stroke-width="2"/>
+            <rect x="434" y="268" width="6" height="48" fill="#FF2E3F"/>
+            <text x="452" y="288" font-family="JetBrains Mono, monospace" font-size="10" fill="#FF6B78">OLHAR CRÍTICO</text>
+            <text x="452" y="306" font-family="Sora, sans-serif" font-size="13.5" font-weight="700" fill="#F4F6FF">Permissão &amp; cota</text>
+          </g>
+        </svg>
+      </div>
+      <div class="grafo-legenda">
+        <span><i style="background:var(--vermelho-profundo);box-shadow:2px 2px 0 var(--amarelo)"></i>Classe / nó raiz</span>
+        <span><i style="background:var(--grafite);border:2px solid var(--azul-eletrico)"></i>Entidade / instância</span>
+        <span><i style="background:var(--preto);border:1px solid var(--linha);border-left:4px solid var(--amarelo)"></i>Regra / propriedade</span>
+        <span><i style="background:var(--azul-eletrico);height:2px;width:16px"></i>Aresta ortogonal 90° + predicado mono</span>
+      </div>
+    </div>
+
+    <div class="grafo-anatomia">
+      <div class="card">
+        <span class="num">01 · Raiz</span>
+        <h3>Classe central</h3>
+        <div class="hard-sm-amarelo"><div class="no-demo no-raiz">Agente Proativo</div></div>
+        <p>Vermelho profundo com sombra dura amarela. Só um nó raiz por diagrama — é por onde o olho começa a leitura.</p>
+      </div>
+      <div class="card">
+        <span class="num">02 · Entidade</span>
+        <h3>Instância ou componente</h3>
+        <div class="hard-sm-azul"><div class="no-demo no-entidade">Gemini Minis</div></div>
+        <p>Grafite com contorno de 2px na cor do pilar (azul por padrão). Representa ferramentas, modelos, serviços ou agentes concretos.</p>
+      </div>
+      <div class="card">
+        <span class="num">03 · Propriedade</span>
+        <h3>Regra, limite ou atributo</h3>
+        <div class="no-demo no-regra"><i></i>Acesso zero inicial</div>
+        <p>Preto com borda linha e marcador amarelo (ou vermelho no olhar crítico). Fecha a tripla semântica <span class="mono" style="font-size:11.5px">sujeito → predicado → objeto</span>.</p>
+      </div>
+    </div>
+
+    <div class="regras">
+      <h3>Regras de grafos no conteúdo</h3>
+      <ul>
+        <li><strong>Máximo de 5 a 7 nós por slide 4:5</strong> (ou 4 a 5 em Story 9:16). Passou disso, vira teia ilegível no celular — divida em dois slides.</li>
+        <li><strong>Sempre arestas ortogonais (90°), nunca curvas suaves.</strong> Aresta é trilho de circuito em 2px com ponta quadrada (<span class="mono" style="font-size:12px">crispEdges</span>), sem glow nem gradiente roxo.</li>
+        <li><strong>Todo relacionamento tem nome:</strong> predicados curtos em <span class="mono" style="font-size:12px">JetBrains Mono</span> (<span class="mono" style="font-size:12px">é_um</span>, <span class="mono" style="font-size:12px">usa</span>, <span class="mono" style="font-size:12px">herda_regra</span>, <span class="mono" style="font-size:12px">valida</span>) dentro de micro-badge escuro sobre a linha.</li>
+        <li><strong>Hierarquia de cores preservada:</strong> vermelho marca o conceito raiz ou risco crítico; azul conecta infra e entidades; amarelo destaca regras e a leitura principal.</li>
+      </ul>
     </div>
   </section>
 
@@ -775,9 +964,9 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
   <!-- CAPAS -->
   <section id="capas">
     <div class="sec-head">
-      <span class="pixel">07 · Capas e carrossel</span>
+      <span class="pixel">07 · Capas, carrossel e stories</span>
       <h2>A peça que para o dedo</h2>
-      <p class="lead">Capa em preto ou no vermelho da foto, dithering dissolvendo nas bordas, gancho grande em branco gelo e uma palavra acesa — vermelha ou amarela. O patinho assina no rodapé, um por peça.</p>
+      <p class="lead">Capa em preto ou no vermelho da foto, revoada tonal sutil, dithering dissolvendo nas bordas, gancho grande em branco gelo e uma palavra acesa — vermelha ou amarela. O patinho assina no rodapé em escala inteira (2× ou 3×), sempre um por peça.</p>
     </div>
     <div class="capas">
       <div>
@@ -785,7 +974,7 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
           <div class="dither" aria-hidden="true"></div>
           <span class="tag"><i style="background:var(--vermelho)"></i>Olhar crítico</span>
           <p class="gancho"><span class="vermelho">531 sites</span> foram criados só pra enganar uma IA</p>
-          <div class="reel-foot"><span class="assina"><svg class="duck" aria-hidden="true"><use href="#pato"/></svg>lenke.ai</span><span class="cad">Ter · Qui</span></div>
+          <div class="reel-foot"><span class="assina"><svg class="duck" style="width:28px;height:22px" aria-hidden="true"><use href="#pato"/></svg>lenke.ai</span><span class="cad">Ter · Qui</span></div>
           <div class="dither sobe" aria-hidden="true"></div>
         </div></div>
         <p class="mock-legenda">Capa 9:16 preta · palavra-chave vermelha, dithering nas bordas, patinho assinando o rodapé.</p>
@@ -795,35 +984,58 @@ footer{margin-top:72px;border-top:2px solid var(--border);padding:28px 0 calc(36
           <div class="dither" aria-hidden="true"></div>
           <span class="tag"><i style="background:var(--azul-eletrico)"></i>IA na prática</span>
           <p class="gancho">O erro mais caro <span class="amarelo">não é o modelo</span></p>
-          <div class="reel-foot"><span class="assina"><svg class="duck" aria-hidden="true"><use href="#pato"/></svg>lenke.ai</span><span class="cad">Ter · Qui</span></div>
+          <div class="reel-foot"><span class="assina"><svg class="duck" style="width:28px;height:22px" aria-hidden="true"><use href="#pato"/></svg>lenke.ai</span><span class="cad">Ter · Qui</span></div>
           <div class="dither sobe" aria-hidden="true"></div>
         </div></div>
         <p class="mock-legenda">Mesma estrutura sobre o vermelho da foto · palavra-chave amarela, porque vermelho sobre vermelho some.</p>
       </div>
       <div>
-        <div class="hard-azul"><div class="carrossel" role="img" aria-label="Mock de slide de carrossel sobre permissões de agente">
+        <div class="hard-azul"><div class="carrossel" role="img" aria-label="Mock de slide de carrossel com ficha técnica">
           <div class="topo">
-            <span class="tag"><i style="background:var(--vermelho)"></i>Olhar crítico</span>
-            <span class="pixel" style="color:var(--cinza);font-size:12px">01 / 06</span>
+            <span class="tag"><i style="background:var(--azul-eletrico)"></i>Google Workspace</span>
+            <span class="pixel" style="color:var(--cinza);font-size:12px">04 / 08</span>
           </div>
-          <div class="numero">01</div>
-          <h3>Agente com permissão demais é o <span>novo vazamento</span></h3>
-          <p>O risco não está no modelo. Está no que você deixou ele fazer sem pedir confirmação.</p>
-          <div class="carrossel-foot"><span class="assina"><svg class="duck" aria-hidden="true"><use href="#pato"/></svg>@lenke.ai</span><span class="seta" aria-hidden="true">→</span></div>
-          <div class="dither azul sobe" aria-hidden="true"></div>
+          <div class="numero" style="font-size:40px;margin:18px 0 10px">03</div>
+          <h3 style="font-size:21px;line-height:26px;margin-bottom:6px">Gemini Minis: colega com <span>crachá próprio</span></h3>
+          <ul class="carrossel-bullets">
+            <li><i style="background:var(--amarelo)"></i><span><strong>Team Minis:</strong> conta, Drive e Agenda separados.</span></li>
+            <li><i style="background:var(--amarelo)"></i><span><strong>Acesso zero:</strong> só vê pastas compartilhadas.</span></li>
+          </ul>
+          <div class="carrossel-spec">
+            <div><span class="k">MOTOR:</span> Gemini 4 Neon + micro-VMs</div>
+            <div><span class="k">PLANOS:</span> Business Standard+ e Enterprise</div>
+          </div>
+          <div class="carrossel-foot"><span class="assina"><svg class="duck" style="width:28px;height:22px" aria-hidden="true"><use href="#pato"/></svg>@lenke.ai</span><span class="seta" aria-hidden="true">→</span></div>
+          <div class="dither amarelo sobe" aria-hidden="true"></div>
         </div></div>
-        <p class="mock-legenda">Slide 4:5 grafite · número em fonte pixel vermelha, destaque amarelo, dithering azul na base.</p>
+        <p class="mock-legenda">Slide 4:5 (1080×1350) · bullets com marcador quadrado, ficha técnica mono e 1 patinho em escala inteira.</p>
       </div>
-      <div class="card" style="max-width:380px;text-align:left">
-        <span class="num">Regra da capa</span>
-        <h3>Gancho legível em 1 segundo</h3>
-        <ul class="plain">
-          <li>Uma ideia, uma palavra-chave acesa — vermelha no preto, amarela no vermelho.</li>
-          <li>Tag do pilar sempre no mesmo lugar: topo, em fonte pixel.</li>
-          <li>Um patinho por capa, assinando o rodapé ao lado de <span class="mono">lenke.ai</span>.</li>
-          <li>Dithering só nas bordas, fora das zonas que a interface do Instagram cobre.</li>
-        </ul>
+      <div>
+        <div class="hard"><div class="story-safe" role="img" aria-label="Mock de Story 9:16 com zonas seguras do Instagram e área para sticker de enquete">
+          <div class="revoada" style="--tinta:var(--branco-gelo);--forca:.06" aria-hidden="true"></div>
+          <div class="dither" aria-hidden="true"></div>
+          <div class="zona-topo">zona segura topo · 230px</div>
+          <span class="tag" style="align-self:flex-start;font-size:10px;padding:6px 10px"><i style="background:var(--vermelho)"></i>Olhar crítico</span>
+          <p class="display" style="font-size:22px;line-height:1.12;margin:14px 0 8px">Agente sem limite <span class="vermelho">não é produtividade</span></p>
+          <div class="sticker-box">
+            <span class="pixel">Responda na enquete ↓</span>
+            <p>Você já deixaria um agente ler seu e-mail em background?</p>
+          </div>
+          <div class="reel-foot" style="margin-top:auto"><span class="assina" style="font-size:11px"><svg class="duck" style="width:28px;height:22px" aria-hidden="true"><use href="#pato-oculos"/></svg>@lenke.ai</span><span class="cad" style="font-size:10px">04 / 05</span></div>
+          <div class="zona-base">zona segura base · 280px</div>
+          <div class="dither sobe" aria-hidden="true"></div>
+        </div></div>
+        <p class="mock-legenda">Story 9:16 (1080×1920) · respiro de 230px no topo e 280px na base + moldura tracejada para sticker nativo.</p>
       </div>
+    </div>
+    <div class="regras" style="margin-top:26px">
+      <h3>Especificações de produção · Instagram</h3>
+      <ul>
+        <li><strong>Carrossel Feed (4:5 · 1080×1350px):</strong> capa preta com revoada a 6% e palavra-chave vermelha; slides internos em grafite com ficha técnica mono ou tabela de filete amarelo 3px; fechamento/CTA em vermelho profundo com revoada preta a 20%.</li>
+        <li><strong>Stories (9:16 · 1080×1920px):</strong> respeitar <strong>230px livres no topo</strong> (barra e avatar) e <strong>280px na base</strong> (campo de resposta). Caixas tracejadas reservam o espaço exato de enquete ou sticker do post do feed.</li>
+        <li><strong>Patinho em escala inteira:</strong> <span class="mono" style="font-size:12px">56×44px</span> (2×) na assinatura de rodapé e <span class="mono" style="font-size:12px">84×66px</span> (3×) no selo de olhar crítico. Sempre um único sprite colorido por peça.</li>
+        <li><strong>Quando o slide tem callout com patinho:</strong> o rodapé assina só com <span class="mono" style="font-size:12px">@lenke.ai · IA sem hype</span> em amarelo, sem repetir o sprite.</li>
+      </ul>
     </div>
   </section>
 

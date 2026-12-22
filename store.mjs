@@ -16,6 +16,42 @@ export class UserError extends Error {}
 
 const TEXT_FIELDS = ["title", "hook", "critical_angle", "script", "caption", "cta", "notes", "published_url"]
 const ARRAY_FIELDS = ["hashtags", "source_urls"]
+export const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"])
+export const MAX_MEDIA_BYTES = 10 * 1024 * 1024
+
+function inferMimeType(filename) {
+  const lower = String(filename ?? "").toLowerCase()
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg"
+  if (lower.endsWith(".webp")) return "image/webp"
+  if (lower.endsWith(".gif")) return "image/gif"
+  return "image/png"
+}
+
+function cleanFilename(name, mimeType) {
+  const base = path.basename(String(name ?? "")).replace(/[^\w.\-()+ ]+/g, "_").trim()
+  if (base) return base.slice(0, 140)
+  const ext = mimeType === "image/jpeg" ? ".jpg" : mimeType === "image/webp" ? ".webp" : mimeType === "image/gif" ? ".gif" : ".png"
+  return `imagem${ext}`
+}
+
+function validateMediaUrl(url) {
+  const value = String(url ?? "").trim()
+  if (/^\/previews\/[^\s"'<>]+$/i.test(value) && !value.includes("..")) return value
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(value)) return value
+  throw new UserError("URL de mídia inválida. Use /previews/... ou http(s)://...")
+}
+
+function formatMediaRow(row) {
+  return {
+    id: row.id,
+    filename: row.filename,
+    mime_type: row.mime_type,
+    url: row.url ?? `/api/media/${row.id}`,
+    size_bytes: row.size_bytes ?? null,
+    position: row.position,
+    created_at: row.created_at,
+  }
+}
 
 export function createStore(databaseUrl) {
   const pool = new pg.Pool({ connectionString: databaseUrl, max: 10 })
@@ -114,7 +150,21 @@ export function createStore(databaseUrl) {
   // ---------- posts ----------
 
   const POST_SELECT = `select p.*, pl.name as pillar_name, pl.color as pillar_color,
-      (select actor from post_events where post_id = p.id and kind = 'criado' order by created_at limit 1) as created_by
+      (select actor from post_events where post_id = p.id and kind = 'criado' order by created_at limit 1) as created_by,
+      coalesce(
+        (select json_agg(
+          json_build_object(
+            'id', m.id,
+            'filename', m.filename,
+            'mime_type', m.mime_type,
+            'url', coalesce(m.url, '/api/media/' || m.id::text),
+            'size_bytes', m.size_bytes,
+            'position', m.position,
+            'created_at', m.created_at
+          ) order by m.position, m.created_at
+        ) from post_media m where m.post_id = p.id),
+        '[]'::json
+      ) as media
     from posts p left join pillars pl on pl.id = p.pillar_id`
 
   async function getPost(id, db = pool) {
@@ -189,6 +239,16 @@ export function createStore(databaseUrl) {
         keys.map((key) => fields[key]),
       )
       await db.query("insert into post_events (post_id, kind, detail, actor) values ($1, 'criado', $2, $3)", [rows[0].id, { status: fields.status }, actor])
+      if (Array.isArray(input.media_urls) && input.media_urls.length) {
+        for (const [idx, rawUrl] of input.media_urls.entries()) {
+          const url = validateMediaUrl(rawUrl)
+          const filename = cleanFilename(url.split("/").pop(), inferMimeType(url))
+          await db.query(
+            "insert into post_media (post_id, filename, mime_type, url, position) values ($1, $2, $3, $4, $5)",
+            [rows[0].id, filename, inferMimeType(filename), url, idx + 1],
+          )
+        }
+      }
       return getPost(rows[0].id, db)
     })
   }
@@ -250,6 +310,71 @@ export function createStore(databaseUrl) {
 
   async function postHistory(id) {
     return (await pool.query("select kind, detail, actor, created_at from post_events where post_id::text = $1 order by created_at desc limit 50", [String(id)])).rows
+  }
+
+  // ---------- mídias do post ----------
+
+  async function addPostMedia(postId, { filename, mimeType, data, url }) {
+    return tx(async (db) => {
+      const post = await getPost(postId, db)
+      const { rows: [{ next }] } = await db.query("select coalesce(max(position), 0) + 1 as next from post_media where post_id = $1", [post.id])
+      if (data !== undefined && data !== null) {
+        const buffer = Buffer.isBuffer(data) ? data : Buffer.from(data)
+        if (!buffer.length) throw new UserError("Arquivo vazio.")
+        if (buffer.length > MAX_MEDIA_BYTES) throw new UserError("Imagem grande demais (máximo 10 MB).")
+        const mime = String(mimeType ?? "").split(";")[0].trim().toLowerCase()
+        if (!ALLOWED_IMAGE_TYPES.has(mime)) throw new UserError("Formato não suportado. Envie PNG, JPG, WebP ou GIF.")
+        const safeName = cleanFilename(filename, mime)
+        const { rows } = await db.query(
+          `insert into post_media (post_id, filename, mime_type, data, size_bytes, position)
+           values ($1, $2, $3, $4, $5, $6)
+           returning id, filename, mime_type, url, size_bytes, position, created_at`,
+          [post.id, safeName, mime, buffer, buffer.length, next],
+        )
+        return formatMediaRow(rows[0])
+      }
+      if (url) {
+        const cleanUrl = validateMediaUrl(url)
+        const mime = ALLOWED_IMAGE_TYPES.has(String(mimeType ?? "").toLowerCase()) ? String(mimeType).toLowerCase() : inferMimeType(filename || cleanUrl)
+        const safeName = cleanFilename(filename || cleanUrl.split("/").pop(), mime)
+        const { rows } = await db.query(
+          `insert into post_media (post_id, filename, mime_type, url, position)
+           values ($1, $2, $3, $4, $5)
+           returning id, filename, mime_type, url, size_bytes, position, created_at`,
+          [post.id, safeName, mime, cleanUrl, next],
+        )
+        return formatMediaRow(rows[0])
+      }
+      throw new UserError("Envie um arquivo de imagem ou uma URL válida.")
+    })
+  }
+
+  async function getMedia(id) {
+    const { rows } = await pool.query(
+      "select id, post_id, filename, mime_type, url, data, size_bytes from post_media where id::text = $1",
+      [String(id)],
+    )
+    if (!rows[0]) throw new UserError("Mídia não encontrada.")
+    return rows[0]
+  }
+
+  async function deletePostMedia(postId, mediaId) {
+    const { rowCount } = await pool.query(
+      "delete from post_media where id::text = $1 and post_id::text = $2",
+      [String(mediaId), String(postId)],
+    )
+    if (!rowCount) throw new UserError("Mídia não encontrada.")
+  }
+
+  async function reorderPostMedia(postId, mediaIds) {
+    if (!Array.isArray(mediaIds) || !mediaIds.length) throw new UserError("Informe a ordem das mídias.")
+    return tx(async (db) => {
+      const post = await getPost(postId, db)
+      for (const [index, mediaId] of mediaIds.entries()) {
+        await db.query("update post_media set position = $3 where id::text = $1 and post_id = $2", [String(mediaId), post.id, index + 1])
+      }
+      return getPost(post.id, db)
+    })
   }
 
   async function overview() {
@@ -342,6 +467,7 @@ export function createStore(databaseUrl) {
     pool, migrate, tx,
     getProfile, setProfile, listPillars, savePillar, deletePillar, resolvePillar,
     getPost, listPosts, createPost, updatePost, reorder, deletePost, postHistory, overview,
+    addPostMedia, getMedia, deletePostMedia, reorderPostMedia,
     listSources, addSource, updateSource, deleteSource, listNews, setNewsStatus, getNews,
   }
 }

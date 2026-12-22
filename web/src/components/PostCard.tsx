@@ -23,6 +23,7 @@ export function PostCard({ post, dragging, overlay, showStatus, className, style
   const FormatIcon = FORMAT_ICON[post.format]
   const when = post.status === "publicado" ? post.published_at : post.scheduled_at
   const late = post.scheduled_at && post.status !== "publicado" && new Date(post.scheduled_at) < new Date()
+  const previews = post.media ?? []
 
   return (
     <motion.article
@@ -44,6 +45,14 @@ export function PostCard({ post, dragging, overlay, showStatus, className, style
         <h4 className="min-w-0 flex-1 text-[14px] leading-snug font-semibold text-ink-1">{post.title}</h4>
         <CardMenu post={post} />
       </div>
+      {previews.length ? (
+        <div className="relative overflow-hidden border border-line bg-[#07070b]">
+          <img src={previews[0].url} alt={`Capa de ${post.title}`} className="h-32 w-full object-cover object-top" loading="lazy" />
+          <span className="absolute right-1.5 bottom-1.5 bg-[#07070b]/90 px-1.5 py-0.5 font-pixel text-[10px] text-amarelo uppercase">
+            {previews.length} {post.format === "story" ? "frames" : "slides"}
+          </span>
+        </div>
+      ) : null}
       {post.hook ? <p className="line-clamp-2 text-[13px] leading-snug text-ink-3">{post.hook}</p> : null}
       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3">
         {showStatus ? <span className="inline-flex items-center gap-1 font-medium text-ink-2"><StatusDot color={STATUS_COLOR[post.status]} />{STATUS_LABEL[post.status]}</span> : null}
@@ -69,7 +78,7 @@ function CardMenu({ post }: { post: Post }) {
     reorder.mutate({ status, ids: [post.id] }, { onSuccess: () => toast.success(`Movido para ${STATUS_LABEL[status]}`), onError: (error) => toast.error(error.message) })
   }
   const duplicate = () => {
-    const { id: _id, pillar_name: _n, pillar_color: _c, created_at: _a, updated_at: _u, created_by: _b, ...rest } = post
+    const { id: _id, pillar_name: _n, pillar_color: _c, created_at: _a, updated_at: _u, created_by: _b, media: _m, ...rest } = post
     save.mutate({ ...rest, title: `${post.title} (cópia)`, status: "ideia", scheduled_at: null, published_at: null, published_url: null, metrics: {} }, { onSuccess: () => toast.success("Post duplicado") })
   }
 

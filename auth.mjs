@@ -69,12 +69,20 @@ export function createAuth({ pool, publicUrl, ownerEmail, passwordHash, sessionS
 
   const sign = (payload) => createHmac("sha256", sessionSecret).update(payload).digest("base64url")
 
+  const cookieDomain = (() => {
+    try {
+      const host = new URL(publicUrl).hostname
+      if (host.endsWith(".prontera.tech")) return "; Domain=.prontera.tech"
+    } catch {}
+    return ""
+  })()
+
   function sessionCookie() {
     const expires = Date.now() + SESSION_DAYS * 86400_000
     const payload = `${expires}.${randomBytes(8).toString("hex")}`
-    return `${COOKIE}=${payload}.${sign(payload)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${secure ? "; Secure" : ""}`
+    return `${COOKIE}=${payload}.${sign(payload)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${secure ? "; Secure" : ""}${cookieDomain}`
   }
-  const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`
+  const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}${cookieDomain}`
 
   function hasSession(req) {
     const value = parseCookies(req)[COOKIE]
