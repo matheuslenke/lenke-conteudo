@@ -1,0 +1,129 @@
+{
+  "created": "2026-12-22",
+  "generator": "image_gen.imagegen (integrado)",
+  "transparent_background": false,
+  "design_reference": "https://conteudo.prontera.tech/design",
+  "source_commit": "ae8b61bf705183ab6eab4cb116b06a277d184ffe",
+  "brand_reference_files": [
+    "web/src/styles/tokens.css",
+    "web/src/views/DesignSystem.tsx",
+    "web/src/lib/duck-sprites.ts",
+    "web/public/icons/icon-512.png",
+    "web/public/previews/dots-gemini-duet/carrossel/c01.png"
+  ],
+  "deliverables": [
+    {
+      "file": "01-foco-desktop.png",
+      "name": "Foco",
+      "device": "Desktop",
+      "width": 1672,
+      "height": 941,
+      "bytes": 859322
+    },
+    {
+      "file": "01-foco-mobile.png",
+      "name": "Foco",
+      "device": "Celular",
+      "width": 934,
+      "height": 1684,
+      "bytes": 835450
+    },
+    {
+      "file": "02-revoada-desktop.png",
+      "name": "Revoada",
+      "device": "Desktop",
+      "width": 1672,
+      "height": 941,
+      "bytes": 788139
+    },
+    {
+      "file": "02-revoada-mobile.png",
+      "name": "Revoada",
+      "device": "Celular",
+      "width": 852,
+      "height": 1846,
+      "bytes": 686970
+    },
+    {
+      "file": "03-blocos-desktop.png",
+      "name": "Blocos",
+      "device": "Desktop",
+      "width": 1672,
+      "height": 941,
+      "bytes": 796482
+    },
+    {
+      "file": "03-blocos-mobile.png",
+      "name": "Blocos",
+      "device": "Celular",
+      "width": 852,
+      "height": 1846,
+      "bytes": 878966
+    }
+  ],
+  "generation_prompts": [
+    {
+      "id": "01-foco-desktop-initial",
+      "input_references": [
+        "sprite oficial de oculos",
+        "capa Olhar critico"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a polished, ready-to-use desktop wallpaper for the Lenke Pixel v4 brand.\nOutput: ONE full-bleed landscape image, exact 16:9 aspect ratio, target 3840 x 2160 pixels at the highest native resolution available. No contact sheet, no collage, no poster layout, no monitor or device mockup, no border.\nInput images: Image 1 is the official yellow pixel duck with black square eyeglasses: preserve its exact recognizable right-facing silhouette, angular beak, yellow body, ochre wing and square black glasses. Image 2 is ONLY a reference for the Lenke visual identity: near-black, flat colors, subdued repeating duck pattern, precise pixel steps and checkerboard dither. Ignore all writing and all UI from Image 2.\nBrand language: elegant, restrained graphic pixel art, deliberate rectangular pixel clusters, clean hard-edged geometry, stepped corners and solid offset shadows without blur. Premium designed wallpaper with abundant calm negative space; no soft rounded forms, no glow, no smooth gradients, no 3D, no photorealism, no random decorative objects.\nPalette: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, vivid red #FF2E3F, supporting electric blue #00A3FF or #2E6BFF, duck yellow #FFD23F, wing #F0B41E, beak #FF8A3D, ice white #F4F6FF.\nConstraints: absolutely NO text, letters, numbers, wordmarks, slogans, watermarks, signatures, icons of apps, UI, or labels. Exactly one fully colored yellow duck; tonal ducks in a subtle background pattern are allowed. Pixel edges must be clean and square. Dithering, if used, is sparse regular square checkerboard restricted to the edges of colored shapes.\nComposition — FOCO: dark, exceptionally quiet desktop background. A uniform nearly black field occupies the entire left 60% and upper third, suitable for desktop icons. A striking deep red rectangular stepped plinth rises from the lower-right edge, with a few large deliberate staircase cuts, taking up about 28% of the canvas. Place the single official eyeglass-wearing duck modestly above the top step near x=77%, y=66%; the mascot is about 11% of the canvas width. A thin electric blue offset outline behind part of the red structure and one small yellow solid hard shadow create depth with zero blur. Add only a short restrained black/red checker dither transition along the bottom edge. Flat graphic silhouette, beautiful precise proportions, strong red hierarchy, blue support, yellow signature. No pattern covering the empty left side."
+    },
+    {
+      "id": "02-revoada-desktop-initial",
+      "input_references": [
+        "sprite oficial de oculos",
+        "capa Olhar critico"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a polished, ready-to-use desktop wallpaper for the Lenke Pixel v4 brand.\nOutput: ONE full-bleed landscape image, exact 16:9 aspect ratio, target 3840 x 2160 pixels at the highest native resolution available. No contact sheet, no collage, no poster layout, no monitor or device mockup, no border.\nInput images: Image 1 is the official yellow pixel duck with black square eyeglasses: preserve its exact recognizable right-facing silhouette, angular beak, yellow body, ochre wing and square black glasses. Image 2 is ONLY a reference for the Lenke visual identity: near-black, flat colors, subdued repeating duck pattern, precise pixel steps and checkerboard dither. Ignore all writing and all UI from Image 2.\nBrand language: elegant, restrained graphic pixel art, deliberate rectangular pixel clusters, clean hard-edged geometry, stepped corners and solid offset shadows without blur. Premium designed wallpaper with abundant calm negative space; no soft rounded forms, no glow, no smooth gradients, no 3D, no photorealism, no random decorative objects.\nPalette: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, vivid red #FF2E3F, supporting electric blue #00A3FF or #2E6BFF, duck yellow #FFD23F, wing #F0B41E, beak #FF8A3D, ice white #F4F6FF.\nConstraints: absolutely NO text, letters, numbers, wordmarks, slogans, watermarks, signatures, icons of apps, UI, or labels. Exactly one fully colored yellow duck; tonal ducks in a subtle background pattern are allowed. Pixel edges must be clean and square. Dithering, if used, is sparse regular square checkerboard restricted to the edges of colored shapes.\nComposition — REVOADA: a minimalist near-black all-over wallpaper. Fill the field with a perfectly regular staggered brick arrangement of small right-facing duck silhouettes, in very dark graphite, only about 5% lighter than the background. The pattern should feel like a barely visible fine textile, not a busy illustration; use the same clean duck silhouette as the reference. Leave generous space between the tiny ducks; each is approximately 3.2% of image width. In this quiet field, ONE slightly larger (about 8% width) fully colored official yellow duck wearing square black glasses sits at x=72%, y=65%, aligned to the pattern grid. Beneath it is one small crisp electric blue horizontal offset line and a very small red rectangular pixel accent to its right, together restrained and elegant. The left half remains extremely low contrast and useful for desktop icons. Flat black, subtle graphic rhythm, yellow signature, no large red block."
+    },
+    {
+      "id": "03-blocos-desktop-initial",
+      "input_references": [
+        "sprite oficial de oculos",
+        "capa Olhar critico"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a polished, ready-to-use desktop wallpaper for the Lenke Pixel v4 brand.\nOutput: ONE full-bleed landscape image, exact 16:9 aspect ratio, target 3840 x 2160 pixels at the highest native resolution available. No contact sheet, no collage, no poster layout, no monitor or device mockup, no border.\nInput images: Image 1 is the official yellow pixel duck with black square eyeglasses: preserve its exact recognizable right-facing silhouette, angular beak, yellow body, ochre wing and square black glasses. Image 2 is ONLY a reference for the Lenke visual identity: near-black, flat colors, subdued repeating duck pattern, precise pixel steps and checkerboard dither. Ignore all writing and all UI from Image 2.\nBrand language: elegant, restrained graphic pixel art, deliberate rectangular pixel clusters, clean hard-edged geometry, stepped corners and solid offset shadows without blur. Premium designed wallpaper with abundant calm negative space; no soft rounded forms, no glow, no smooth gradients, no 3D, no photorealism, no random decorative objects.\nPalette: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, vivid red #FF2E3F, supporting electric blue #00A3FF or #2E6BFF, duck yellow #FFD23F, wing #F0B41E, beak #FF8A3D, ice white #F4F6FF.\nConstraints: absolutely NO text, letters, numbers, wordmarks, slogans, watermarks, signatures, icons of apps, UI, or labels. Exactly one fully colored yellow duck; tonal ducks in a subtle background pattern are allowed. Pixel edges must be clean and square. Dithering, if used, is sparse regular square checkerboard restricted to the edges of colored shapes.\nComposition — BLOCOS: the light-theme interpretation, elegant and crisp. Use a uniform ice-white #F4F6FF background across at least 78% of the canvas, with absolutely no texture in the left 60%. In the lower right, arrange one large deep red shape with stepped pixel corners and a smaller thin electric blue square offset behind it, in a precise architectural composition extending past the right and bottom edges. A yellow solid shadow offsets the red block slightly down and right. The geometry occupies only the lower-right quarter of the wallpaper, with a sophisticated asymmetrical balance. One small official yellow pixel duck with square black glasses stands on the top edge of the red block near x=77%, y=69%, about 9% of canvas width. Sparse red checkerboard dither dissolves only a short segment of the red block's outer right edge. Sharp flat colors, lots of air, visually mature, no big central logo."
+    },
+    {
+      "id": "01-foco-mobile-initial",
+      "input_references": [
+        "composicao de referencia gerada",
+        "sprite oficial de oculos"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a finished vertical smartphone wallpaper for the Lenke Pixel v4 brand.\nPrimary request: adapt Image 1 into ONE beautifully composed portrait phone wallpaper. Preserve its visual identity and exact color relationships. This is a new vertical composition of the same design.\nOutput canvas: exact 6:13 portrait aspect ratio, target 1440 x 3120 pixels at the highest native resolution available. Full bleed flat image, no phone/device mockup, no split panels, no collage, no border.\nInput images: Image 1 is the desktop composition to adapt; Image 2 is the official duck mascot reference, with yellow body, ochre wing, orange right-facing beak, black outline and square black eyeglasses. Preserve the simple recognizable mascot silhouette and its eyeglasses.\nGraphic language: clean square pixels, stepped corners, flat colors, solid geometric offset shadows with absolutely no blur, precise minimal pixel-art branding. Uniform quiet negative space. Dither only at edges of geometric color blocks.\nColors: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, red #FF2E3F, supporting blue #00A3FF or #2E6BFF, yellow #FFD23F, ochre #F0B41E, orange #FF8A3D, ice white #F4F6FF.\nConstraints: exactly ONE colored yellow duck, no extra yellow silhouette or duplicate duck-shaped shadow. Absolutely no text, numbers, wordmarks, watermarks, app icons, clock, UI elements, badges, perspective, gradients, rounded forms, 3D, or glow. The top 40% must be calm and very low-contrast so a phone lock-screen clock can appear there later. Do not render an actual clock. Keep the bottom 10% simple for phone controls.\nComposition — FOCO mobile: near-black uniform background across at least 75% of the image. Recompose the crisp red staircase from Image 1 in the lower-right third, with its blue offset edge. Position the single duck on its top step around x=66%, y=72%, about 25% of the image width. Keep the upper half completely black and empty. Scale the steps to suit the tall canvas, with the red mass extending off the right and bottom edges. A restrained short red/black checkerboard dissolve only at the bottom edge. Remove any yellow duck-shaped shadow below the actual mascot; only the one recognizable duck should appear."
+    },
+    {
+      "id": "02-revoada-mobile-initial",
+      "input_references": [
+        "composicao de referencia gerada",
+        "sprite oficial de oculos"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a finished vertical smartphone wallpaper for the Lenke Pixel v4 brand.\nPrimary request: adapt Image 1 into ONE beautifully composed portrait phone wallpaper. Preserve its visual identity and exact color relationships. This is a new vertical composition of the same design.\nOutput canvas: exact 6:13 portrait aspect ratio, target 1440 x 3120 pixels at the highest native resolution available. Full bleed flat image, no phone/device mockup, no split panels, no collage, no border.\nInput images: Image 1 is the desktop composition to adapt; Image 2 is the official duck mascot reference, with yellow body, ochre wing, orange right-facing beak, black outline and square black eyeglasses. Preserve the simple recognizable mascot silhouette and its eyeglasses.\nGraphic language: clean square pixels, stepped corners, flat colors, solid geometric offset shadows with absolutely no blur, precise minimal pixel-art branding. Uniform quiet negative space. Dither only at edges of geometric color blocks.\nColors: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, red #FF2E3F, supporting blue #00A3FF or #2E6BFF, yellow #FFD23F, ochre #F0B41E, orange #FF8A3D, ice white #F4F6FF.\nConstraints: exactly ONE colored yellow duck, no extra yellow silhouette or duplicate duck-shaped shadow. Absolutely no text, numbers, wordmarks, watermarks, app icons, clock, UI elements, badges, perspective, gradients, rounded forms, 3D, or glow. The top 40% must be calm and very low-contrast so a phone lock-screen clock can appear there later. Do not render an actual clock. Keep the bottom 10% simple for phone controls.\nComposition — REVOADA mobile: near-black canvas with the same barely visible graphite duck pattern in regular staggered brick rows, very low contrast, about 5%, refined and quiet. Pattern ducks each about 7% of canvas width. The pattern remains subdued across the top 40%, without any bright detail. Place the ONE slightly larger fully colored yellow duck with glasses around x=56%, y=70%, about 23% of canvas width. Use the short electric blue underline and tiny red square accent underneath it as in the desktop. Preserve the sparse graphic rhythm and all-over dark textile feeling. No large colored block."
+    },
+    {
+      "id": "03-blocos-mobile-initial",
+      "input_references": [
+        "composicao de referencia gerada",
+        "sprite oficial de oculos"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: a finished vertical smartphone wallpaper for the Lenke Pixel v4 brand.\nPrimary request: adapt Image 1 into ONE beautifully composed portrait phone wallpaper. Preserve its visual identity and exact color relationships. This is a new vertical composition of the same design.\nOutput canvas: exact 6:13 portrait aspect ratio, target 1440 x 3120 pixels at the highest native resolution available. Full bleed flat image, no phone/device mockup, no split panels, no collage, no border.\nInput images: Image 1 is the desktop composition to adapt; Image 2 is the official duck mascot reference, with yellow body, ochre wing, orange right-facing beak, black outline and square black eyeglasses. Preserve the simple recognizable mascot silhouette and its eyeglasses.\nGraphic language: clean square pixels, stepped corners, flat colors, solid geometric offset shadows with absolutely no blur, precise minimal pixel-art branding. Uniform quiet negative space. Dither only at edges of geometric color blocks.\nColors: near-black #07070B, graphite #12121A and #1E1E2A, deep red #C40E24, red #FF2E3F, supporting blue #00A3FF or #2E6BFF, yellow #FFD23F, ochre #F0B41E, orange #FF8A3D, ice white #F4F6FF.\nConstraints: exactly ONE colored yellow duck, no extra yellow silhouette or duplicate duck-shaped shadow. Absolutely no text, numbers, wordmarks, watermarks, app icons, clock, UI elements, badges, perspective, gradients, rounded forms, 3D, or glow. The top 40% must be calm and very low-contrast so a phone lock-screen clock can appear there later. Do not render an actual clock. Keep the bottom 10% simple for phone controls.\nComposition — BLOCOS mobile: uniform ice-white #F4F6FF canvas, clean and completely empty over the upper 55%. Recompose the precise stepped red architectural block in the lower-right corner, with supporting electric blue offset geometry behind it and a restrained yellow solid shadow. Keep the shape to the lower 28% of the tall canvas, extending off right and bottom. The single small official eyeglass-wearing yellow duck stands on top of the red shape around x=65%, y=73%, about 24% of canvas width. Keep the left edge airy and uncluttered. Checker dither only on a short outer red edge, not over the background."
+    },
+    {
+      "id": "01-foco-desktop-refined",
+      "input_references": [
+        "composicao de referencia gerada",
+        "sprite oficial de oculos"
+      ],
+      "prompt": "Use case: precise-object-edit.\nEdit target: Image 1, the existing landscape FOCO wallpaper. Image 2 is only the official mascot reference.\nMake ONE precise localized correction: remove the disconnected yellow duck-shaped shadow/crescent immediately beneath the colored mascot and restore the plain stepped red plinth plus its thin blue offset top edge in that small region. Keep exactly one duck, the existing eyeglass-wearing duck, with a clean dark outline underneath its body. Do not add any other mascot or shape.\nPreserve the entire rest of Image 1 exactly: same landscape canvas and resolution, all composition, large black negative space, exact duck position and size, same red steps, same blue stepped outline, bottom checkerboard, color palette, crisp pixel art, and no text. Do not redesign or reframe. The yellow body itself stays; only its detached duplicate-looking yellow shadow below it is removed."
+    },
+    {
+      "id": "01-foco-mobile-refined",
+      "input_references": [
+        "01-foco-mobile-initial"
+      ],
+      "prompt": "Use case: precise-object-edit.\nAsset type: finished vertical smartphone wallpaper.\nEdit target: this exact supplied portrait wallpaper, 852 x 1846 pixels.\nPerform only this small localized correction: REMOVE the detached yellow horizontal strip/crescent directly UNDER the duck's black bottom outline and directly ABOVE the red platform's thin blue top line. In the original image the unwanted yellow strip is around x=530..680, y=1343..1363. It is a duplicate-looking yellow shadow of the duck. Replace that small strip with the same plain black background and restore the continuous thin blue top line of the red platform underneath. Keep the actual yellow duck body ABOVE the black outline completely unchanged. There must be exactly one duck, with no yellow foot, no yellow pedestal, no yellow underline, and no extra yellow silhouette below it.\nInvariants: preserve the exact 852x1846 portrait canvas, all black negative space, duck's position, size, yellow body, orange beak and glasses, red staircase, blue stepped edge, checkerboard at bottom, all existing colors, and every other part of the supplied image. No reframing, no redesign, no text."
+    }
+  ]
+}
