@@ -232,7 +232,7 @@ ${loginFields(email)}
   }
 
   function loginPage(error = "", email = "", next = "/") {
-    return page("Entrar — Conteúdo Lenke", `<h1>Conteúdo Lenke</h1><p>Planejamento de conteúdo do @lenke.ai e do LinkedIn.</p>
+    return page("Entrar — Conteúdo Lenke", `<script src="/login-hash.js"></script><h1>Conteúdo Lenke</h1><p>Planejamento de conteúdo do @lenke.ai e do LinkedIn.</p>
 ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
 <form method="post" action="/login"><input type="hidden" name="next" value="${escapeHtml(next)}">${loginFields(email)}<button type="submit">Entrar</button></form>`)
   }
@@ -329,10 +329,13 @@ ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
 
   const json = (res, status, body, extra = {}) =>
     res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", ...extra }).end(JSON.stringify(body))
+  const PAGE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*"
+  // Só o login carrega script (login-hash.js); a tela de autorização do OAuth continua sem nenhum.
+  const LOGIN_HEADERS = { "Content-Security-Policy": `${PAGE_CSP}; script-src 'self'` }
   const html = (res, status, body, extra = {}) =>
     res.writeHead(status, {
       "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; frame-ancestors 'none'; form-action 'self' https: http://localhost:* http://127.0.0.1:*",
+      "Content-Security-Policy": PAGE_CSP,
       "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...extra,
     }).end(body)
 
@@ -350,10 +353,10 @@ ${error ? `<p class="err">${escapeHtml(error)}</p>` : ""}
   async function handle(req, res, url, readBody) {
     const path = url.pathname
     if (path === "/login") {
-      if (req.method === "GET") { html(res, 200, loginPage("", "", safeNext(url.searchParams.get("next")))); return true }
+      if (req.method === "GET") { html(res, 200, loginPage("", "", safeNext(url.searchParams.get("next"))), LOGIN_HEADERS); return true }
       const form = Object.fromEntries(new URLSearchParams((await readBody(req, 16 * 1024)).toString("utf8")))
       const error = await checkPassword(req, form.email, form.password)
-      if (error) { html(res, 200, loginPage(error, form.email, safeNext(form.next))); return true }
+      if (error) { html(res, 200, loginPage(error, form.email, safeNext(form.next)), LOGIN_HEADERS); return true }
       res.writeHead(303, { Location: safeNext(form.next), "Set-Cookie": sessionCookie() }).end()
       return true
     }

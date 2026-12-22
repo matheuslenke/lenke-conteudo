@@ -7,7 +7,7 @@ tragam novidades de IA com olhar crítico.
 
 - Servidor Node 22: `server.mjs` (HTTP + API + MCP), `store.mjs` (dados), `feeds.mjs` (RSS/Atom e leitura de páginas), `auth.mjs` (login e OAuth), `mcp/tools.mjs` (ferramentas).
 - App web em `web/`: React 19 + TypeScript + Vite, Tailwind v4, Motion, Radix UI, CVA, Lucide, dnd-kit (arrastar com mouse e toque), Vaul (folhas do celular), cmdk (⌘K), Sonner (toasts), TanStack Query e vite-plugin-pwa. O servidor entrega o build (`web/dist`).
-- Design system **Lenke Pixel v4** (o DS da marca @lenke.ai aplicado ao app): preto, vermelho da foto, azul de apoio e o amarelo do patinho; canto vivo/degrau, sombra dura, fontes Sora/Inter/JetBrains Mono/Silkscreen empacotadas. Tokens em `web/src/styles/tokens.css`, página viva em `#/design`, versão da marca em `docs/design-system-lenke.html`.
+- Design system **Lenke Pixel v4** (o DS da marca @lenke.ai aplicado ao app): preto, vermelho da foto, azul de apoio e o amarelo do patinho; canto vivo/degrau, sombra dura, fontes Sora/Inter/JetBrains Mono/Silkscreen empacotadas. Tokens em `web/src/styles/tokens.css`, página viva em `#/design` (aberta, sem login, em `/design`), versão da marca em `docs/design-system-lenke.html`.
 - **Revoada de patinhos** (pattern): `web/scripts/ducks.ts` gera `public/patterns/*.svg` e o ícone do app a partir do sprite em `web/src/lib/duck-sprites.ts` (`cd web && node --experimental-strip-types scripts/ducks.ts`).
 - Postgres 17. As migrações em `migrations/` rodam sozinhas na subida.
 - Um único dono: login com `OWNER_EMAIL` e a senha do hash `OWNER_PASSWORD_HASH` (bcrypt), no app web e na tela de autorização do MCP.
