@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Patinho 3D ao vivo</title>
+<meta name="claude:search" content="Wallpapers 3D animados em three.js com um patinho de borracha em voxel e temas de programação: debug na mesa, teclado mecânico, histórico do git e deploy de contêineres no mar. A pessoa troca de cena, move o mouse para girar a câmera e abre em tela cheia. Visual de pixel art em vermelho, azul e amarelo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Silkscreen;src:url(__FONTE__) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#07070b;color:#f4f6ff;font:16px/1.4 Silkscreen,ui-monospace,monospace;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#aviso{position:fixed;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a,button{min-height:44px;padding:10px 14px;background:#07070b;color:#f4f6ff;border:0;font:inherit;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 rgb(7 7 11/.35)}
+nav a:hover,button:hover{background:#2a2a3a}
+nav a[aria-current]{background:#ffd23f;color:#07070b}
+:focus-visible{outline:3px solid #00a3ff;outline-offset:2px}
+:fullscreen nav{display:none}
+@media(max-width:600px){nav a,button{font-size:14px;padding:12px 10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas aria-label="Cena 3D animada com o patinho"></canvas>
+<p id="aviso">Montando os voxels…</p>
+<nav aria-label="Cenas"><a href="#debug">debug</a><a href="#esc">esc</a><a href="#merge">merge</a><a href="#deploy">deploy</a><button id="cheia" type="button">tela cheia</button></nav>
+<script type="module" src="live.js"></script>
+</body></html>
